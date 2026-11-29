@@ -254,6 +254,27 @@
     .star-btn { transition: transform 0.2s, color 0.2s; cursor: pointer; color: rgba(232, 221, 211, 0.2); }
     .star-btn:hover, .star-btn.active { color: var(--gold); transform: scale(1.15); }
     
+    /* ——— Filter Buttons ——— */
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(232, 221, 211, 0.5);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .filter-btn:hover { border-color: rgba(201, 169, 110, 0.4); color: var(--gold); }
+    .filter-btn.active {
+      background: var(--gold);
+      color: var(--emerald-deep);
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+
     /* ——— Easter Egg palette shift ——— */
     body.palette-shift {
       --emerald-deep: #1A0B2B; --emerald-mid: #2D1A4D; --emerald-soft: #3D2B5E;
@@ -544,7 +565,8 @@
               <span class="font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--pudra)]/40 pb-2">лет опыта</span>
             </div>
             <div class="flex items-end gap-4">
-              <span class="font-heading text-5xl md:text-6xl font-extrabold text-[var(--gold)] counter" data-target="4.7">0</span>
+              <!-- Dynamic Rating -->
+              <span class="font-heading text-5xl md:text-6xl font-extrabold text-[var(--gold)]" id="averageRating">0.0</span>
               <span class="font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--pudra)]/40 pb-2">рейтинг · <span id="reviewCount">0</span> отзывов</span>
             </div>
             <div class="flex items-end gap-4">
@@ -558,9 +580,16 @@
         <div class="reveal" style="transition-delay: 0.1s;">
           
           <!-- Button to open form -->
-          <button id="openReviewBtn" class="w-full mb-6 py-4 rounded-xl border border-[var(--gold)]/30 text-[var(--gold-light)] font-mono text-[11px] font-bold tracking-[0.1em] uppercase hover:bg-[var(--gold)]/10 transition-colors">
+          <button id="openReviewBtn" class="w-full mb-4 py-4 rounded-xl border border-[var(--gold)]/30 text-[var(--gold-light)] font-mono text-[11px] font-bold tracking-[0.1em] uppercase hover:bg-[var(--gold)]/10 transition-colors">
             Оставить отзыв
           </button>
+
+          <!-- Filters -->
+          <div class="flex flex-wrap gap-2 mb-8" id="reviewFilters">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="positive">Положительные</button>
+            <button class="filter-btn" data-filter="negative">Отрицательные</button>
+          </div>
 
           <!-- Review Form (Hidden by default) -->
           <div id="reviewFormContainer" class="hidden mb-8 glass rounded-2xl p-5 md:p-7 border border-[var(--gold)]/20">
@@ -686,7 +715,7 @@
       }
       animateRing();
 
-      const hoverTargets = document.querySelectorAll('a, button, .service-chip, .magnetic-btn');
+      const hoverTargets = document.querySelectorAll('a, button, .service-chip, .magnetic-btn, .filter-btn');
       hoverTargets.forEach(el => {
         el.addEventListener('mouseenter', () => {
           cursorRing.classList.add('hover');
@@ -722,7 +751,7 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     revealEls.forEach(el => revealObserver.observe(el));
 
-    // ===== COUNTERS =====
+    // ===== COUNTERS (Static ones) =====
     const counters = document.querySelectorAll('.counter');
     const counterObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -868,10 +897,23 @@
     const reviewFormContainer = document.getElementById('reviewFormContainer');
     const reviewForm = document.getElementById('reviewForm');
     const starBtns = document.querySelectorAll('.star-btn');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const averageRatingEl = document.getElementById('averageRating');
+    const reviewCountEl = document.getElementById('reviewCount');
+    
     let currentRating = 0;
-
+    let currentFilter = 'all';
+    
     // Load reviews from localStorage or empty array
     let reviews = JSON.parse(localStorage.getItem('veronika_reviews')) || [];
+
+    // --- Sync across tabs (Simulated Synchronization) ---
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'veronika_reviews') {
+        reviews = JSON.parse(e.newValue) || [];
+        renderReviews();
+      }
+    });
 
     // Toggle form visibility
     openReviewBtn.addEventListener('click', () => {
@@ -887,7 +929,6 @@
         currentRating = parseInt(btn.dataset.value);
         updateStars(currentRating);
       });
-      // Hover effect
       btn.addEventListener('mouseenter', () => {
         updateStars(parseInt(btn.dataset.value));
       });
@@ -906,6 +947,16 @@
         }
       });
     }
+
+    // --- Filter Logic ---
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderReviews();
+      });
+    });
 
     // Submit review
     reviewForm.addEventListener('submit', (e) => {
@@ -944,19 +995,39 @@
       showToast('Спасибо за отзыв! ✨');
     });
 
+    // --- Calculate Average Rating ---
+    function calculateAverage() {
+      if (reviews.length === 0) return '0.0';
+      const sum = reviews.reduce((acc, r) => acc + r.rating, 0);
+      const avg = sum / reviews.length;
+      return avg.toFixed(1);
+    }
+
     // Render reviews to DOM
     function renderReviews() {
       reviewsList.innerHTML = '';
       
-      // Update review count
-      document.getElementById('reviewCount').textContent = reviews.length;
+      // Update stats
+      reviewCountEl.textContent = reviews.length;
+      averageRatingEl.textContent = calculateAverage();
 
-      if (reviews.length === 0) {
-        reviewsList.innerHTML = '<p class="text-[var(--pudra)]/30 text-sm font-light italic text-center py-8">Пока нет отзывов. Будьте первым!</p>';
+      // Filter reviews
+      let filteredReviews = reviews;
+      if (currentFilter === 'positive') {
+        filteredReviews = reviews.filter(r => r.rating >= 4);
+      } else if (currentFilter === 'negative') {
+        filteredReviews = reviews.filter(r => r.rating <= 3);
+      }
+
+      if (filteredReviews.length === 0) {
+        const emptyMsg = currentFilter === 'all' 
+          ? 'Пока нет отзывов. Будьте первым!' 
+          : 'Нет отзывов в этой категории.';
+        reviewsList.innerHTML = `<p class="text-[var(--pudra)]/30 text-sm font-light italic text-center py-8">${emptyMsg}</p>`;
         return;
       }
 
-      reviews.forEach((review, index) => {
+      filteredReviews.forEach((review, index) => {
         const starsHtml = Array.from({ length: 5 }, (_, i) => 
           `<span class="${i < review.rating ? 'text-[var(--gold)]' : 'text-[var(--pudra)]/20'}">★</span>`
         ).join('');
