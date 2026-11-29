@@ -55,70 +55,37 @@
     .font-heading { font-family: 'Unbounded', sans-serif; }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
 
-    /* ——— Custom Cursor (Desktop Only) ——— */
+    /* ——— Custom Cursor ——— */
     .cursor-dot {
-      width: 8px; height: 8px;
-      background: var(--gold);
-      border-radius: 50%;
-      position: fixed;
-      top: 0; left: 0;
-      pointer-events: none;
-      z-index: 99999;
-      transform: translate(-50%, -50%);
-      transition: width 0.3s, height 0.3s, background 0.3s;
+      width: 8px; height: 8px; background: var(--gold); border-radius: 50%;
+      position: fixed; top: 0; left: 0; pointer-events: none; z-index: 99999;
+      transform: translate(-50%, -50%); transition: width 0.3s, height 0.3s, background 0.3s;
       mix-blend-mode: difference;
     }
     .cursor-ring {
-      width: 44px; height: 44px;
-      border: 1.5px solid rgba(201, 169, 110, 0.35);
-      border-radius: 50%;
-      position: fixed;
-      top: 0; left: 0;
-      pointer-events: none;
-      z-index: 99998;
-      transform: translate(-50%, -50%);
-      transition: width 0.4s, height 0.4s, border-color 0.4s, background 0.4s;
+      width: 44px; height: 44px; border: 1.5px solid rgba(201, 169, 110, 0.35); border-radius: 50%;
+      position: fixed; top: 0; left: 0; pointer-events: none; z-index: 99998;
+      transform: translate(-50%, -50%); transition: width 0.4s, height 0.4s, border-color 0.4s, background 0.4s;
     }
-    .cursor-ring.hover {
-      width: 72px; height: 72px;
-      border-color: var(--gold);
-      background: rgba(201, 169, 110, 0.06);
-    }
-    .cursor-dot.hover {
-      width: 4px; height: 4px;
-    }
+    .cursor-ring.hover { width: 72px; height: 72px; border-color: var(--gold); background: rgba(201, 169, 110, 0.06); }
+    .cursor-dot.hover { width: 4px; height: 4px; }
     .cursor-label {
-      position: fixed;
-      top: 0; left: 0;
-      pointer-events: none;
-      z-index: 99997;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 8px;
-      letter-spacing: 0.1em;
-      color: var(--gold);
-      opacity: 0;
-      transform: translate(-50%, 32px);
-      transition: opacity 0.3s;
-      text-transform: uppercase;
-      white-space: nowrap;
+      position: fixed; top: 0; left: 0; pointer-events: none; z-index: 99997;
+      font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.1em;
+      color: var(--gold); opacity: 0; transform: translate(-50%, 32px); transition: opacity 0.3s;
+      text-transform: uppercase; white-space: nowrap;
     }
     .cursor-label.visible { opacity: 1; }
 
     /* ——— Mesh Gradient Blobs ——— */
     .mesh-blob {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(140px);
-      opacity: 0.3;
-      pointer-events: none;
-      z-index: 0;
-      animation: blobFloat 20s ease-in-out infinite;
+      position: fixed; border-radius: 50%; filter: blur(140px); opacity: 0.3;
+      pointer-events: none; z-index: 0; animation: blobFloat 20s ease-in-out infinite;
     }
     .blob-1 { width: 60vw; height: 60vw; max-width: 600px; max-height: 600px; background: var(--emerald-soft); top: -15%; left: -10%; animation-delay: 0s; }
     .blob-2 { width: 50vw; height: 50vw; max-width: 500px; max-height: 500px; background: var(--gold); top: 40%; right: -15%; opacity: 0.15; animation-delay: -7s; }
     .blob-3 { width: 45vw; height: 45vw; max-width: 450px; max-height: 450px; background: var(--pudra); bottom: -10%; left: 30%; opacity: 0.08; animation-delay: -14s; }
     .blob-4 { width: 35vw; height: 35vw; max-width: 350px; max-height: 350px; background: var(--gold-dark); top: 15%; left: 55%; opacity: 0.1; animation-delay: -3s; }
-
     @keyframes blobFloat {
       0%, 100% { transform: translate(0, 0) scale(1); }
       25% { transform: translate(4vw, -3vw) scale(1.08); }
@@ -126,162 +93,75 @@
       75% { transform: translate(1.5vw, 3.5vw) scale(1.04); }
     }
 
-    /* ——— Grain Overlay ——— */
+    /* ——— Overlays ——— */
     .grain-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0.05;
+      position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.05;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
       background-size: 256px 256px;
     }
-
-    /* ——— Grid Pattern ——— */
     .grid-pattern {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(201, 169, 110, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(201, 169, 110, 0.03) 1px, transparent 1px);
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(201, 169, 110, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(201, 169, 110, 0.03) 1px, transparent 1px);
       background-size: 60px 60px;
       mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 70%);
       -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 70%);
     }
 
-    /* ——— Reveal Animation ——— */
-    .reveal {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    }
+    /* ——— Animations ——— */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
     .reveal.in { opacity: 1; transform: translateY(0); }
-
-    /* ——— Fade In Up (hero) ——— */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(30px);
-      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .fade-up { opacity: 0; transform: translateY(30px); animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-    .d-1 { animation-delay: 0.1s; }
-    .d-2 { animation-delay: 0.25s; }
-    .d-3 { animation-delay: 0.4s; }
-    .d-4 { animation-delay: 0.55s; }
-    .d-5 { animation-delay: 0.7s; }
-    .d-6 { animation-delay: 0.85s; }
-
-    /* ——— Split Letter ——— */
-    .split-letter {
-      display: inline-block;
-      opacity: 0;
-      transform: translateY(80px) rotateX(-40deg);
-      animation: letterIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .d-1 { animation-delay: 0.1s; } .d-2 { animation-delay: 0.25s; } .d-3 { animation-delay: 0.4s; }
+    .d-4 { animation-delay: 0.55s; } .d-5 { animation-delay: 0.7s; } .d-6 { animation-delay: 0.85s; }
+    
+    .split-letter { display: inline-block; opacity: 0; transform: translateY(80px) rotateX(-40deg); animation: letterIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     @keyframes letterIn { to { opacity: 1; transform: translateY(0) rotateX(0); } }
 
-    /* ——— Glass Card ——— */
-    .glass {
-      background: rgba(255, 255, 255, 0.03);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    /* ——— Glow ——— */
+    /* ——— UI Elements ——— */
+    .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.08); }
     .glow-gold { box-shadow: 0 0 40px rgba(201, 169, 110, 0.15), 0 0 80px rgba(201, 169, 110, 0.05); }
-
-    /* ——— Magnetic Button ——— */
     .magnetic-btn { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s; }
-
-    /* ——— Configurator styles ——— */
-    .service-chip {
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      cursor: pointer;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    .service-chip.selected {
-      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-      color: var(--emerald-deep);
-      border-color: var(--gold);
-      font-weight: 600;
-      box-shadow: 0 0 30px rgba(201, 169, 110, 0.3);
-    }
+    
+    .service-chip { transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); cursor: pointer; user-select: none; -webkit-user-select: none; }
+    .service-chip.selected { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--emerald-deep); border-color: var(--gold); font-weight: 600; box-shadow: 0 0 30px rgba(201, 169, 110, 0.3); }
     .service-chip:not(.selected):hover { border-color: rgba(201, 169, 110, 0.4); background: rgba(201, 169, 110, 0.06); }
 
-    /* ——— Price counter ——— */
-    .price-digits { font-variant-numeric: tabular-nums; transition: color 0.3s; }
-
-    /* ——— Progress bar ——— */
-    .scroll-progress {
-      position: fixed; top: 0; left: 0; height: 2px;
-      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
-      z-index: 10000; transition: width 0.1s linear;
-    }
-
-    /* ——— Nav ——— */
+    .scroll-progress { position: fixed; top: 0; left: 0; height: 2px; background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold)); z-index: 10000; transition: width 0.1s linear; }
+    
     .nav-link { position: relative; transition: color 0.3s; }
-    .nav-link::after {
-      content: ''; position: absolute; bottom: -4px; left: 0;
-      width: 0; height: 1px; background: var(--gold);
-      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
+    .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--gold); transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
     .nav-link:hover::after { width: 100%; }
     .nav-link:hover { color: var(--gold-light); }
 
-    /* ——— Scroll indicator ——— */
     .scroll-line { width: 1px; height: 60px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollPulse 2s ease-in-out infinite; }
     @keyframes scrollPulse { 0%, 100% { opacity: 0.3; transform: scaleY(0.6); } 50% { opacity: 1; transform: scaleY(1); } }
 
-    /* ——— Toast ——— */
     .toast {
-      position: fixed; bottom: 32px; left: 50%;
-      transform: translateX(-50%) translateY(120px);
-      background: rgba(11, 43, 38, 0.95);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(201, 169, 110, 0.3);
-      color: var(--gold-light); padding: 14px 28px; border-radius: 16px;
-      font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.05em;
-      z-index: 100000; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-      pointer-events: none; text-align: center; max-width: 90vw;
+      position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(120px);
+      background: rgba(11, 43, 38, 0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(201, 169, 110, 0.3); color: var(--gold-light);
+      padding: 14px 28px; border-radius: 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.05em;
+      z-index: 100000; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none; text-align: center; max-width: 90vw;
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
 
-    /* ——— Star Rating ——— */
     .star-btn { transition: transform 0.2s, color 0.2s; cursor: pointer; color: rgba(232, 221, 211, 0.2); }
     .star-btn:hover, .star-btn.active { color: var(--gold); transform: scale(1.15); }
     
-    /* ——— Filter Buttons ——— */
     .filter-btn {
-      padding: 8px 16px;
-      border-radius: 12px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: rgba(232, 221, 211, 0.5);
-      transition: all 0.3s;
-      cursor: pointer;
+      padding: 8px 16px; border-radius: 12px; font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      text-transform: uppercase; letter-spacing: 0.1em; border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(232, 221, 211, 0.5); transition: all 0.3s; cursor: pointer;
     }
     .filter-btn:hover { border-color: rgba(201, 169, 110, 0.4); color: var(--gold); }
-    .filter-btn.active {
-      background: var(--gold);
-      color: var(--emerald-deep);
-      border-color: var(--gold);
-      font-weight: 600;
-    }
+    .filter-btn.active { background: var(--gold); color: var(--emerald-deep); border-color: var(--gold); font-weight: 600; }
 
-    /* ——— Easter Egg palette shift ——— */
     body.palette-shift {
       --emerald-deep: #1A0B2B; --emerald-mid: #2D1A4D; --emerald-soft: #3D2B5E;
       --gold: #D4A0FF; --gold-light: #E8C8FF; --gold-dark: #A870D4; --pudra: #E8D3F5;
     }
 
-    /* ——— Mobile & Touch Responsive Overrides ——— */
     @media (max-width: 768px) {
       body { cursor: auto; }
       .cursor-dot, .cursor-ring, .cursor-label { display: none !important; }
@@ -296,15 +176,12 @@
 </head>
 <body>
 
-  <!-- Custom Cursor -->
   <div class="cursor-dot" id="cursorDot"></div>
   <div class="cursor-ring" id="cursorRing"></div>
   <div class="cursor-label" id="cursorLabel">Click</div>
 
-  <!-- Scroll Progress -->
   <div class="scroll-progress" id="scrollProgress" style="width:0%"></div>
 
-  <!-- Background Layers -->
   <div class="mesh-blob blob-1"></div>
   <div class="mesh-blob blob-2"></div>
   <div class="mesh-blob blob-3"></div>
@@ -312,12 +189,10 @@
   <div class="grid-pattern"></div>
   <div class="grain-overlay"></div>
 
-  <!-- ==================== NAV ==================== -->
+  <!-- NAV -->
   <nav class="fixed top-0 left-0 w-full z-[9999] glass rounded-none border-t-0 border-l-0 border-r-0 border-b border-white/[0.06]">
     <div class="max-w-7xl mx-auto px-4 md:px-10 flex items-center justify-between h-16 md:h-20">
-      <a href="#" class="font-heading text-lg md:text-xl font-bold tracking-[-0.02em] text-[var(--gold-light)]" id="logoBtn">
-        Вероника
-      </a>
+      <a href="#" class="font-heading text-lg md:text-xl font-bold tracking-[-0.02em] text-[var(--gold-light)]" id="logoBtn">Вероника</a>
       <div class="hidden md:flex items-center gap-8">
         <a href="#configurator" class="nav-link font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--pudra)]/60">Конфигуратор</a>
         <a href="#services" class="nav-link font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--pudra)]/60">Услуги</a>
@@ -328,12 +203,10 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
         +7 988 153-79-03
       </a>
-      <!-- Mobile Menu Button -->
       <button class="md:hidden text-[var(--gold)]" id="mobileMenuBtn">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
       </button>
     </div>
-    <!-- Mobile Dropdown -->
     <div id="mobileMenu" class="hidden md:hidden bg-[var(--emerald-deep)]/95 backdrop-blur-xl border-t border-white/[0.06] px-4 py-6 flex flex-col gap-4 text-center">
       <a href="#configurator" class="nav-link font-mono text-xs uppercase tracking-[0.2em] text-[var(--pudra)]/60 py-2">Конфигуратор</a>
       <a href="#services" class="nav-link font-mono text-xs uppercase tracking-[0.2em] text-[var(--pudra)]/60 py-2">Услуги</a>
@@ -343,17 +216,15 @@
     </div>
   </nav>
 
-  <!-- ==================== HERO ==================== -->
+  <!-- HERO -->
   <section class="relative min-h-[100dvh] flex flex-col justify-center items-center px-4 md:px-10 pt-20 z-10 overflow-hidden">
     <div class="max-w-6xl mx-auto text-center w-full">
-
       <div class="fade-up d-1 mb-6 md:mb-10">
         <span class="inline-flex items-center gap-3 px-4 md:px-5 py-2 rounded-full glass font-mono text-[9px] md:text-[11px] uppercase tracking-[0.25em] text-[var(--gold-light)]/80">
           <span class="w-1.5 h-1.5 rounded-full bg-[var(--gold)] animate-pulse"></span>
           Салон красоты · Сочи · с 2006
         </span>
       </div>
-
       <h1 class="hero-title font-heading font-extrabold tracking-[-0.04em] leading-[0.85] mb-8 md:mb-12 flex flex-wrap justify-center gap-x-1 md:gap-x-2" style="font-size: clamp(2rem, 10vw, 11rem);">
         <span class="flex">
           <span class="split-letter" style="animation-delay:0.3s">К</span><span class="split-letter" style="animation-delay:0.35s">р</span><span class="split-letter" style="animation-delay:0.4s">а</span><span class="split-letter" style="animation-delay:0.45s">с</span><span class="split-letter" style="animation-delay:0.5s">о</span><span class="split-letter" style="animation-delay:0.55s">т</span><span class="split-letter" style="animation-delay:0.6s">а</span>
@@ -362,21 +233,15 @@
           <span class="split-letter bg-gradient-to-r from-[var(--gold)] via-[var(--gold-light)] to-[var(--gold-dark)] bg-clip-text text-transparent" style="animation-delay:0.7s">В</span><span class="split-letter bg-gradient-to-r from-[var(--gold)] via-[var(--gold-light)] to-[var(--gold-dark)] bg-clip-text text-transparent" style="animation-delay:0.75s">е</span><span class="split-letter bg-gradient-to-r from-[var(--gold)] via-[var(--gold-light)] to-[var(--gold-dark)] bg-clip-text text-transparent" style="animation-delay:0.8s">р</span><span class="split-letter bg-gradient-to-r from-[var(--gold)] via-[var(--gold-light)] to-[var(--gold-dark)] bg-clip-text text-transparent" style="animation-delay:0.85s">о</span><span class="split-letter bg-gradient-to-r from-[var(--gold)] via-[var(--gold-light)] to-[var(--gold-dark)] bg-clip-text text-transparent" style="animation-delay:0.9s">н</span><span class="split-letter bg-gradient-to-r from-[var(--gold)] via-[var(--gold-light)] to-[var(--gold-dark)] bg-clip-text text-transparent" style="animation-delay:0.95s">и</span><span class="split-letter bg-gradient-to-r from-[var(--gold)] via-[var(--gold-light)] to-[var(--gold-dark)] bg-clip-text text-transparent" style="animation-delay:1.0s">к</span><span class="split-letter bg-gradient-to-r from-[var(--gold)] via-[var(--gold-light)] to-[var(--gold-dark)] bg-clip-text text-transparent" style="animation-delay:1.05s">а</span>
         </span>
       </h1>
-
       <p class="fade-up d-4 max-w-2xl mx-auto text-[var(--pudra)]/60 text-sm md:text-lg leading-relaxed font-light mb-10 md:mb-14 px-2">
         Пространство, где красота встречается с заботой. Парикмахерский зал, ногтевой сервис, брови и ресницы — всё для вашего преображения в самом сердце Сочи.
       </p>
-
       <div class="fade-up d-5 flex flex-col sm:flex-row items-center justify-center gap-4 px-4">
         <a href="#configurator" class="magnetic-btn w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-[var(--gold)] to-[var(--gold-dark)] text-[var(--emerald-deep)] font-mono text-[12px] font-semibold tracking-[0.08em] glow-gold hover:shadow-[0_0_60px_rgba(201,169,110,0.5)]">
-          Собрать образ
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Собрать образ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
-        <a href="#services" class="magnetic-btn w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full glass text-[var(--pudra)]/80 font-mono text-[12px] font-normal tracking-[0.08em] hover:bg-white/[0.06] transition-colors">
-          Все услуги
-        </a>
+        <a href="#services" class="magnetic-btn w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full glass text-[var(--pudra)]/80 font-mono text-[12px] font-normal tracking-[0.08em] hover:bg-white/[0.06] transition-colors">Все услуги</a>
       </div>
-
       <div class="fade-up d-6 mt-16 md:mt-20 flex items-center justify-center gap-3">
         <div class="scroll-line"></div>
         <span class="font-mono text-[9px] uppercase tracking-[0.3em] text-[var(--pudra)]/30">Листайте</span>
@@ -385,7 +250,7 @@
     </div>
   </section>
 
-  <!-- ==================== CONFIGURATOR (Главная фишка) ==================== -->
+  <!-- CONFIGURATOR -->
   <section id="configurator" class="relative z-10 py-24 md:py-32 px-4 md:px-10">
     <div class="max-w-6xl mx-auto">
       <div class="text-center mb-16 md:mb-20 reveal">
@@ -394,18 +259,12 @@
           Соберите свой<br /><span class="bg-gradient-to-r from-[var(--gold)] to-[var(--gold-light)] bg-clip-text text-transparent">идеальный образ</span>
         </h2>
       </div>
-
       <div class="glass rounded-[2rem] p-5 md:p-10 lg:p-12 reveal">
         <div class="grid lg:grid-cols-3 gap-8 lg:gap-14">
-
-          <!-- Left: Service selection -->
           <div class="lg:col-span-2 space-y-8">
-            <!-- Category: Hair -->
             <div>
-              <h3 class="font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--gold)]/50 mb-4 flex items-center gap-3">
-                <span class="w-5 h-[1px] bg-[var(--gold)]/30"></span> Волосы
-              </h3>
-              <div class="flex flex-wrap gap-2.5" id="hairServices">
+              <h3 class="font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--gold)]/50 mb-4 flex items-center gap-3"><span class="w-5 h-[1px] bg-[var(--gold)]/30"></span> Волосы</h3>
+              <div class="flex flex-wrap gap-2.5">
                 <button class="service-chip px-4 py-2.5 rounded-full border border-white/10 text-[11px] font-mono text-[var(--pudra)]/60" data-price="1100" data-label="Стрижка женская">Стрижка женская</button>
                 <button class="service-chip px-4 py-2.5 rounded-full border border-white/10 text-[11px] font-mono text-[var(--pudra)]/60" data-price="2000" data-label="Окрашивание">Окрашивание</button>
                 <button class="service-chip px-4 py-2.5 rounded-full border border-white/10 text-[11px] font-mono text-[var(--pudra)]/60" data-price="1950" data-label="Стрижка + укладка">Стрижка + укладка</button>
@@ -413,26 +272,18 @@
                 <button class="service-chip px-4 py-2.5 rounded-full border border-white/10 text-[11px] font-mono text-[var(--pudra)]/60" data-price="1400" data-label="Стрижка горячими ножницами">Горячие ножницы</button>
               </div>
             </div>
-
-            <!-- Category: Nails -->
             <div>
-              <h3 class="font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--gold)]/50 mb-4 flex items-center gap-3">
-                <span class="w-5 h-[1px] bg-[var(--gold)]/30"></span> Ногти
-              </h3>
-              <div class="flex flex-wrap gap-2.5" id="nailServices">
+              <h3 class="font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--gold)]/50 mb-4 flex items-center gap-3"><span class="w-5 h-[1px] bg-[var(--gold)]/30"></span> Ногти</h3>
+              <div class="flex flex-wrap gap-2.5">
                 <button class="service-chip px-4 py-2.5 rounded-full border border-white/10 text-[11px] font-mono text-[var(--pudra)]/60" data-price="1500" data-label="Маникюр">Маникюр</button>
                 <button class="service-chip px-4 py-2.5 rounded-full border border-white/10 text-[11px] font-mono text-[var(--pudra)]/60" data-price="1800" data-label="Педикюр">Педикюр</button>
                 <button class="service-chip px-4 py-2.5 rounded-full border border-white/10 text-[11px] font-mono text-[var(--pudra)]/60" data-price="900" data-label="Покрытие гель-лак">Покрытие гель-лак</button>
                 <button class="service-chip px-4 py-2.5 rounded-full border border-white/10 text-[11px] font-mono text-[var(--pudra)]/60" data-price="2500" data-label="Наращивание ногтей">Наращивание</button>
               </div>
             </div>
-
-            <!-- Category: Brows & Lashes -->
             <div>
-              <h3 class="font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--gold)]/50 mb-4 flex items-center gap-3">
-                <span class="w-5 h-[1px] bg-[var(--gold)]/30"></span> Брови и ресницы
-              </h3>
-              <div class="flex flex-wrap gap-2.5" id="browServices">
+              <h3 class="font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--gold)]/50 mb-4 flex items-center gap-3"><span class="w-5 h-[1px] bg-[var(--gold)]/30"></span> Брови и ресницы</h3>
+              <div class="flex flex-wrap gap-2.5">
                 <button class="service-chip px-4 py-2.5 rounded-full border border-white/10 text-[11px] font-mono text-[var(--pudra)]/60" data-price="900" data-label="Укладка бровей">Укладка бровей</button>
                 <button class="service-chip px-4 py-2.5 rounded-full border border-white/10 text-[11px] font-mono text-[var(--pudra)]/60" data-price="1500" data-label="Ламинирование ресниц">Ламинирование ресниц</button>
                 <button class="service-chip px-4 py-2.5 rounded-full border border-white/10 text-[11px] font-mono text-[var(--pudra)]/60" data-price="1800" data-label="Био-завивка">Био-завивка</button>
@@ -440,16 +291,12 @@
               </div>
             </div>
           </div>
-
-          <!-- Right: Summary card -->
           <div class="lg:col-span-1">
             <div class="sticky top-28 glass rounded-2xl p-5 md:p-8 border border-[var(--gold)]/15">
               <h3 class="font-heading text-lg font-semibold tracking-[-0.02em] mb-6 text-[var(--gold-light)]">Ваш образ</h3>
-
               <div id="selectedList" class="space-y-2.5 mb-6 min-h-[40px]">
                 <p class="text-[var(--pudra)]/30 text-sm font-light italic" id="emptyMsg">Выберите услуги</p>
               </div>
-
               <div class="border-t border-white/[0.06] pt-5">
                 <div class="flex items-end justify-between mb-1">
                   <span class="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/40">Итого</span>
@@ -457,88 +304,55 @@
                 </div>
                 <span class="font-mono text-[10px] text-[var(--pudra)]/30 block text-right mb-6">₽ · без учёта акций</span>
               </div>
-
-              <button id="bookBtn" class="w-full py-4 rounded-xl bg-gradient-to-r from-[var(--gold)] to-[var(--gold-dark)] text-[var(--emerald-deep)] font-mono text-[11px] font-bold tracking-[0.1em] uppercase magnetic-btn hover:shadow-[0_0_40px_rgba(201,169,110,0.4)] transition-shadow">
-                Записаться
-              </button>
-
-              <p class="font-mono text-[9px] text-[var(--pudra)]/20 text-center mt-4 leading-relaxed">
-                Точная стоимость — после консультации<br />с мастером
-              </p>
+              <button id="bookBtn" class="w-full py-4 rounded-xl bg-gradient-to-r from-[var(--gold)] to-[var(--gold-dark)] text-[var(--emerald-deep)] font-mono text-[11px] font-bold tracking-[0.1em] uppercase magnetic-btn hover:shadow-[0_0_40px_rgba(201,169,110,0.4)] transition-shadow">Записаться</button>
+              <p class="font-mono text-[9px] text-[var(--pudra)]/20 text-center mt-4 leading-relaxed">Точная стоимость — после консультации<br />с мастером</p>
             </div>
           </div>
-
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SERVICES ==================== -->
+  <!-- SERVICES -->
   <section id="services" class="relative z-10 py-24 md:py-32 px-4 md:px-10">
     <div class="max-w-6xl mx-auto">
       <div class="reveal mb-16 md:mb-20">
         <span class="font-mono text-[10px] uppercase tracking-[0.3em] text-[var(--gold)]/60 block mb-4">Что мы делаем</span>
-        <h2 class="font-heading text-3xl md:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[0.95]">
-          Услуги<br /><span class="text-[var(--pudra)]/40">салона</span>
-        </h2>
+        <h2 class="font-heading text-3xl md:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[0.95]">Услуги<br /><span class="text-[var(--pudra)]/40">салона</span></h2>
       </div>
-
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-        <!-- Card 1 -->
         <div class="reveal glass rounded-2xl p-6 md:p-8 hover:border-[var(--gold)]/20 transition-colors duration-500 group">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--gold)]/20 to-transparent flex items-center justify-center mb-6">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z"/><path d="M8 12h8M12 8v8"/></svg>
-          </div>
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--gold)]/20 to-transparent flex items-center justify-center mb-6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z"/><path d="M8 12h8M12 8v8"/></svg></div>
           <h3 class="font-heading text-lg font-semibold mb-2 tracking-[-0.02em] group-hover:text-[var(--gold-light)] transition-colors">Парикмахерский зал</h3>
           <p class="text-[var(--pudra)]/40 text-sm font-light leading-relaxed mb-4">Стрижки, окрашивание, укладки, уходовые процедуры для волос любого типа.</p>
           <span class="font-mono text-[10px] text-[var(--gold)]/50 tracking-[0.1em]">от 950 ₽</span>
         </div>
-
-        <!-- Card 2 -->
         <div class="reveal glass rounded-2xl p-6 md:p-8 hover:border-[var(--gold)]/20 transition-colors duration-500 group" style="transition-delay: 0.08s">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--gold)]/20 to-transparent flex items-center justify-center mb-6">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2"/></svg>
-          </div>
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--gold)]/20 to-transparent flex items-center justify-center mb-6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2"/></svg></div>
           <h3 class="font-heading text-lg font-semibold mb-2 tracking-[-0.02em] group-hover:text-[var(--gold-light)] transition-colors">Ногтевой сервис</h3>
           <p class="text-[var(--pudra)]/40 text-sm font-light leading-relaxed mb-4">Маникюр, педикюр, покрытие гель-лаком, наращивание и дизайн.</p>
           <span class="font-mono text-[10px] text-[var(--gold)]/50 tracking-[0.1em]">от 900 ₽</span>
         </div>
-
-        <!-- Card 3 -->
         <div class="reveal glass rounded-2xl p-6 md:p-8 hover:border-[var(--gold)]/20 transition-colors duration-500 group" style="transition-delay: 0.16s">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--gold)]/20 to-transparent flex items-center justify-center mb-6">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-          </div>
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--gold)]/20 to-transparent flex items-center justify-center mb-6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
           <h3 class="font-heading text-lg font-semibold mb-2 tracking-[-0.02em] group-hover:text-[var(--gold-light)] transition-colors">Брови и ресницы</h3>
           <p class="text-[var(--pudra)]/40 text-sm font-light leading-relaxed mb-4">Коррекция и окрашивание бровей, ламинирование, наращивание ресниц.</p>
           <span class="font-mono text-[10px] text-[var(--gold)]/50 tracking-[0.1em]">от 900 ₽</span>
         </div>
-
-        <!-- Card 4 -->
         <div class="reveal glass rounded-2xl p-6 md:p-8 hover:border-[var(--gold)]/20 transition-colors duration-500 group" style="transition-delay: 0.24s">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--gold)]/20 to-transparent flex items-center justify-center mb-6">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-          </div>
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--gold)]/20 to-transparent flex items-center justify-center mb-6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
           <h3 class="font-heading text-lg font-semibold mb-2 tracking-[-0.02em] group-hover:text-[var(--gold-light)] transition-colors">Косметология</h3>
           <p class="text-[var(--pudra)]/40 text-sm font-light leading-relaxed mb-4">Уходовые процедуры для лица, чистки, массаж, биоэнергомассаж.</p>
           <span class="font-mono text-[10px] text-[var(--gold)]/50 tracking-[0.1em]">от 1500 ₽</span>
         </div>
-
-        <!-- Card 5 -->
         <div class="reveal glass rounded-2xl p-6 md:p-8 hover:border-[var(--gold)]/20 transition-colors duration-500 group" style="transition-delay: 0.32s">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--gold)]/20 to-transparent flex items-center justify-center mb-6">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--gold)]/20 to-transparent flex items-center justify-center mb-6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
           <h3 class="font-heading text-lg font-semibold mb-2 tracking-[-0.02em] group-hover:text-[var(--gold-light)] transition-colors">Свадебный стиль</h3>
           <p class="text-[var(--pudra)]/40 text-sm font-light leading-relaxed mb-4">Вечерние и свадебные причёски, макияж, комплексный образ под ключ.</p>
           <span class="font-mono text-[10px] text-[var(--gold)]/50 tracking-[0.1em]">от 2200 ₽</span>
         </div>
-
-        <!-- Card 6 -->
         <div class="reveal glass rounded-2xl p-6 md:p-8 hover:border-[var(--gold)]/20 transition-colors duration-500 group" style="transition-delay: 0.40s">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--gold)]/20 to-transparent flex items-center justify-center mb-6">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-          </div>
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--gold)]/20 to-transparent flex items-center justify-center mb-6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
           <h3 class="font-heading text-lg font-semibold mb-2 tracking-[-0.02em] group-hover:text-[var(--gold-light)] transition-colors">Детский зал</h3>
           <p class="text-[var(--pudra)]/40 text-sm font-light leading-relaxed mb-4">Стрижки для самых маленьких в комфортной и дружелюбной атмосфере.</p>
           <span class="font-mono text-[10px] text-[var(--gold)]/50 tracking-[0.1em]">от 550 ₽</span>
@@ -547,26 +361,20 @@
     </div>
   </section>
 
-  <!-- ==================== MASTERS / SOCIAL PROOF ==================== -->
+  <!-- REVIEWS -->
   <section id="masters" class="relative z-10 py-24 md:py-32 px-4 md:px-10">
     <div class="max-w-6xl mx-auto">
       <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-
-        <!-- Left: Numbers -->
         <div class="reveal lg:sticky lg:top-32">
           <span class="font-mono text-[10px] uppercase tracking-[0.3em] text-[var(--gold)]/60 block mb-4">Нам доверяют</span>
-          <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[0.95] mb-10">
-            Цифры,<br />которые<br /><span class="bg-gradient-to-r from-[var(--gold)] to-[var(--gold-light)] bg-clip-text text-transparent">говорят</span>
-          </h2>
-
+          <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[0.95] mb-10">Цифры,<br />которые<br /><span class="bg-gradient-to-r from-[var(--gold)] to-[var(--gold-light)] bg-clip-text text-transparent">говорят</span></h2>
           <div class="space-y-8">
             <div class="flex items-end gap-4">
               <span class="font-heading text-5xl md:text-6xl font-extrabold text-[var(--gold)] counter" data-target="19">0</span>
               <span class="font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--pudra)]/40 pb-2">лет опыта</span>
             </div>
             <div class="flex items-end gap-4">
-              <!-- Dynamic Rating -->
-              <span class="font-heading text-5xl md:text-6xl font-extrabold text-[var(--gold)]" id="averageRating">0.0</span>
+              <span class="font-heading text-5xl md:text-6xl font-extrabold text-[var(--gold)]" id="averageRating">—</span>
               <span class="font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--pudra)]/40 pb-2">рейтинг · <span id="reviewCount">0</span> отзывов</span>
             </div>
             <div class="flex items-end gap-4">
@@ -576,26 +384,18 @@
           </div>
         </div>
 
-        <!-- Right: Reviews & Form -->
         <div class="reveal" style="transition-delay: 0.1s;">
+          <button id="openReviewBtn" class="w-full mb-4 py-4 rounded-xl border border-[var(--gold)]/30 text-[var(--gold-light)] font-mono text-[11px] font-bold tracking-[0.1em] uppercase hover:bg-[var(--gold)]/10 transition-colors">Оставить отзыв</button>
           
-          <!-- Button to open form -->
-          <button id="openReviewBtn" class="w-full mb-4 py-4 rounded-xl border border-[var(--gold)]/30 text-[var(--gold-light)] font-mono text-[11px] font-bold tracking-[0.1em] uppercase hover:bg-[var(--gold)]/10 transition-colors">
-            Оставить отзыв
-          </button>
-
-          <!-- Filters -->
           <div class="flex flex-wrap gap-2 mb-8" id="reviewFilters">
             <button class="filter-btn active" data-filter="all">Все</button>
             <button class="filter-btn" data-filter="positive">Положительные</button>
             <button class="filter-btn" data-filter="negative">Отрицательные</button>
           </div>
 
-          <!-- Review Form (Hidden by default) -->
           <div id="reviewFormContainer" class="hidden mb-8 glass rounded-2xl p-5 md:p-7 border border-[var(--gold)]/20">
             <h3 class="font-heading text-lg font-semibold mb-5 text-[var(--gold-light)]">Ваш отзыв</h3>
             <form id="reviewForm" class="space-y-4">
-              <!-- Rating -->
               <div>
                 <label class="block font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/50 mb-2">Оценка</label>
                 <div class="flex gap-2" id="starRating">
@@ -606,54 +406,40 @@
                   <span class="star-btn" data-value="5"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
                 </div>
               </div>
-              <!-- Name -->
               <div>
                 <label class="block font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/50 mb-2">Имя</label>
                 <input type="text" id="reviewName" required placeholder="Как к вам обращаться?" class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-sm text-[var(--cream)] placeholder-[var(--pudra)]/20 focus:outline-none focus:border-[var(--gold)]/50 transition-colors">
               </div>
-              <!-- Text -->
               <div>
                 <label class="block font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/50 mb-2">Текст отзыва</label>
                 <textarea id="reviewText" required rows="4" placeholder="Поделитесь впечатлениями..." class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-sm text-[var(--cream)] placeholder-[var(--pudra)]/20 focus:outline-none focus:border-[var(--gold)]/50 transition-colors resize-none"></textarea>
               </div>
-              <!-- Submit -->
-              <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[var(--gold)] to-[var(--gold-dark)] text-[var(--emerald-deep)] font-mono text-[11px] font-bold tracking-[0.1em] uppercase hover:shadow-[0_0_30px_rgba(201,169,110,0.4)] transition-shadow mt-2">
-                Отправить
-              </button>
+              <button type="submit" id="submitReviewBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[var(--gold)] to-[var(--gold-dark)] text-[var(--emerald-deep)] font-mono text-[11px] font-bold tracking-[0.1em] uppercase hover:shadow-[0_0_30px_rgba(201,169,110,0.4)] transition-shadow mt-2 disabled:opacity-50 disabled:cursor-not-allowed">Отправить</button>
             </form>
           </div>
 
-          <!-- Reviews List Container -->
           <div id="reviewsList" class="space-y-4 md:space-y-5">
-            <!-- Reviews will be injected here by JS -->
+            <p class="text-[var(--pudra)]/30 text-sm font-light italic text-center py-8">Загрузка отзывов...</p>
           </div>
-
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- ==================== CTA STRIP ==================== -->
+  <!-- CTA & FOOTER -->
   <section id="contacts" class="relative z-10 py-16 md:py-20 px-4 md:px-10">
     <div class="max-w-6xl mx-auto">
       <div class="reveal relative overflow-hidden rounded-[2rem] bg-gradient-to-r from-[var(--emerald-mid)] via-[var(--emerald-soft)] to-[var(--emerald-mid)] p-8 md:p-16 lg:p-20 text-center">
         <div class="absolute inset-0 opacity-20" style="background: radial-gradient(circle at 30% 50%, var(--gold), transparent 60%);"></div>
         <div class="relative z-10">
-          <h2 class="font-heading text-2xl md:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[0.95] mb-6">
-            Готовы к<br /><span class="text-[var(--gold-light)]">преображению?</span>
-          </h2>
-          <p class="text-[var(--pudra)]/50 text-sm md:text-base font-light max-w-lg mx-auto mb-8">
-            Запишитесь на удобное время — мы подберём мастера и услугу под ваш запрос.
-          </p>
+          <h2 class="font-heading text-2xl md:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[0.95] mb-6">Готовы к<br /><span class="text-[var(--gold-light)]">преображению?</span></h2>
+          <p class="text-[var(--pudra)]/50 text-sm md:text-base font-light max-w-lg mx-auto mb-8">Запишитесь на удобное время — мы подберём мастера и услугу под ваш запрос.</p>
           <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a href="tel:+79881537903" class="magnetic-btn w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[var(--gold)] text-[var(--emerald-deep)] font-mono text-[12px] font-bold tracking-[0.08em] hover:shadow-[0_0_50px_rgba(201,169,110,0.5)] transition-shadow">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
               +7 988 153-79-03
             </a>
-            <a href="https://wa.me/79881537903" target="_blank" rel="noopener" class="magnetic-btn w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full border border-[var(--gold)]/30 text-[var(--gold-light)] font-mono text-[12px] font-normal tracking-[0.08em] hover:bg-[var(--gold)]/10 transition-colors">
-              WhatsApp
-            </a>
+            <a href="https://wa.me/79881537903" target="_blank" rel="noopener" class="magnetic-btn w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full border border-[var(--gold)]/30 text-[var(--gold-light)] font-mono text-[12px] font-normal tracking-[0.08em] hover:bg-[var(--gold)]/10 transition-colors">WhatsApp</a>
           </div>
           <p class="font-mono text-[10px] text-[var(--pudra)]/25 mt-6 tracking-[0.1em]">Сочи · ул. Транспортная, 78/31А · ежедневно 09:00–19:00</p>
         </div>
@@ -661,7 +447,6 @@
     </div>
   </section>
 
-  <!-- ==================== FOOTER ==================== -->
   <footer class="relative z-10 border-t border-white/[0.04] py-12 md:py-16 px-4 md:px-10">
     <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
       <div class="font-heading text-lg font-bold text-[var(--gold-light)]">Вероника</div>
@@ -675,99 +460,64 @@
     </div>
   </footer>
 
-  <!-- Toast -->
-  <div class="toast" id="toast">Скопировано в буфер</div>
+  <div class="toast" id="toast">Уведомление</div>
 
   <script>
-    // ===== MOBILE MENU =====
+    // ===== UI SCRIPTS (Menu, Cursor, Reveal, Configurator) =====
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
-    // ===== CUSTOM CURSOR (Desktop Only) =====
     const isDesktop = window.matchMedia('(pointer: fine)').matches;
     if (isDesktop) {
       const cursorDot = document.getElementById('cursorDot');
       const cursorRing = document.getElementById('cursorRing');
       const cursorLabel = document.getElementById('cursorLabel');
-      let mouseX = 0, mouseY = 0;
-      let ringX = 0, ringY = 0;
-
+      let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
       window.addEventListener('mousemove', (e) => {
         mouseX = e.clientX; mouseY = e.clientY;
-        cursorDot.style.left = mouseX + 'px';
-        cursorDot.style.top = mouseY + 'px';
-        cursorLabel.style.left = mouseX + 'px';
-        cursorLabel.style.top = mouseY + 'px';
+        cursorDot.style.left = mouseX + 'px'; cursorDot.style.top = mouseY + 'px';
+        cursorLabel.style.left = mouseX + 'px'; cursorLabel.style.top = mouseY + 'px';
       });
-
       function animateRing() {
-        ringX += (mouseX - ringX) * 0.12;
-        ringY += (mouseY - ringY) * 0.12;
-        cursorRing.style.left = ringX + 'px';
-        cursorRing.style.top = ringY + 'px';
+        ringX += (mouseX - ringX) * 0.12; ringY += (mouseY - ringY) * 0.12;
+        cursorRing.style.left = ringX + 'px'; cursorRing.style.top = ringY + 'px';
         requestAnimationFrame(animateRing);
       }
       animateRing();
-
-      const hoverTargets = document.querySelectorAll('a, button, .service-chip, .magnetic-btn, .filter-btn');
-      hoverTargets.forEach(el => {
+      document.querySelectorAll('a, button, .service-chip, .magnetic-btn, .filter-btn, input, textarea').forEach(el => {
         el.addEventListener('mouseenter', () => {
-          cursorRing.classList.add('hover');
-          cursorDot.classList.add('hover');
-          if (el.classList.contains('magnetic-btn') || el.tagName === 'BUTTON') {
-            cursorLabel.classList.add('visible');
-            cursorLabel.textContent = 'Click';
-          }
+          cursorRing.classList.add('hover'); cursorDot.classList.add('hover');
+          if (el.tagName === 'BUTTON' || el.classList.contains('magnetic-btn')) { cursorLabel.classList.add('visible'); cursorLabel.textContent = 'Click'; }
         });
-        el.addEventListener('mouseleave', () => {
-          cursorRing.classList.remove('hover');
-          cursorDot.classList.remove('hover');
-          cursorLabel.classList.remove('visible');
-        });
+        el.addEventListener('mouseleave', () => { cursorRing.classList.remove('hover'); cursorDot.classList.remove('hover'); cursorLabel.classList.remove('visible'); });
       });
     }
 
-    // ===== SCROLL PROGRESS =====
     const scrollProgress = document.getElementById('scrollProgress');
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = (scrollTop / docHeight) * 100;
-      scrollProgress.style.width = progress + '%';
+      scrollProgress.style.width = (scrollTop / docHeight) * 100 + '%';
     });
 
-    // ===== REVEAL ON SCROLL =====
-    const revealEls = document.querySelectorAll('.reveal');
     const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('in');
-      });
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('in'); });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    revealEls.forEach(el => revealObserver.observe(el));
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-    // ===== COUNTERS (Static ones) =====
-    const counters = document.querySelectorAll('.counter');
     const counterObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           const el = entry.target;
           const target = parseFloat(el.dataset.target);
-          const isDecimal = target % 1 !== 0;
-          const duration = 1600;
           const start = performance.now();
-
           function update(now) {
             const elapsed = now - start;
-            const progress = Math.min(elapsed / duration, 1);
+            const progress = Math.min(elapsed / 1600, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
-            const current = eased * target;
-            el.textContent = isDecimal ? current.toFixed(1) : Math.round(current);
+            el.textContent = Math.round(eased * target);
             if (progress < 1) requestAnimationFrame(update);
           }
           requestAnimationFrame(update);
@@ -775,9 +525,8 @@
         }
       });
     }, { threshold: 0.5 });
-    counters.forEach(el => counterObserver.observe(el));
+    document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
 
-    // ===== MAGNETIC BUTTONS (Desktop Only) =====
     if (isDesktop) {
       document.querySelectorAll('.magnetic-btn').forEach(btn => {
         btn.addEventListener('mousemove', (e) => {
@@ -786,20 +535,15 @@
           const y = e.clientY - rect.top - rect.height / 2;
           btn.style.transform = `translate(${x * 0.18}px, ${y * 0.18}px)`;
         });
-        btn.addEventListener('mouseleave', () => {
-          btn.style.transform = 'translate(0, 0)';
-        });
+        btn.addEventListener('mouseleave', () => btn.style.transform = 'translate(0, 0)');
       });
     }
 
-    // ===== CONFIGURATOR LOGIC =====
     let selectedServices = [];
-
     document.querySelectorAll('.service-chip').forEach(chip => {
       chip.addEventListener('click', () => {
         const label = chip.dataset.label;
         const price = parseInt(chip.dataset.price);
-
         if (chip.classList.contains('selected')) {
           chip.classList.remove('selected');
           selectedServices = selectedServices.filter(s => s.label !== label);
@@ -814,63 +558,45 @@
     function renderSummary() {
       const listEl = document.getElementById('selectedList');
       const totalEl = document.getElementById('totalPrice');
-
       if (selectedServices.length === 0) {
         listEl.innerHTML = '<p class="text-[var(--pudra)]/30 text-sm font-light italic" id="emptyMsg">Выберите услуги</p>';
-        totalEl.textContent = '0';
-        return;
+        totalEl.textContent = '0'; return;
       }
-
-      let html = '';
-      let total = 0;
+      let html = ''; let total = 0;
       selectedServices.forEach(s => {
         total += s.price;
-        html += `
-          <div class="flex items-center justify-between py-2 border-b border-white/[0.04] last:border-0">
-            <span class="text-[var(--pudra)]/70 text-[13px] font-light">${s.label}</span>
-            <span class="font-mono text-[11px] text-[var(--gold)]/70">${s.price.toLocaleString('ru-RU')} ₽</span>
-          </div>
-        `;
+        html += `<div class="flex items-center justify-between py-2 border-b border-white/[0.04] last:border-0">
+          <span class="text-[var(--pudra)]/70 text-[13px] font-light">${s.label}</span>
+          <span class="font-mono text-[11px] text-[var(--gold)]/70">${s.price.toLocaleString('ru-RU')} ₽</span>
+        </div>`;
       });
-
-      listEl.innerHTML = html;
-      totalEl.textContent = total.toLocaleString('ru-RU');
+      listEl.innerHTML = html; totalEl.textContent = total.toLocaleString('ru-RU');
     }
 
-    // ===== BOOK BUTTON =====
     document.getElementById('bookBtn').addEventListener('click', () => {
-      if (selectedServices.length === 0) {
-        showToast('Выберите хотя бы одну услугу');
-        return;
-      }
+      if (selectedServices.length === 0) return showToast('Выберите хотя бы одну услугу');
       const total = selectedServices.reduce((sum, s) => sum + s.price, 0);
       const text = selectedServices.map(s => s.label).join(', ');
       showToast(`Запрос: ${text} · ${total.toLocaleString('ru-RU')} ₽`);
     });
 
-    // ===== TOAST =====
     let toastTimeout;
     function showToast(msg) {
       const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
+      toast.textContent = msg; toast.classList.add('show');
       clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
     }
 
-    // ===== EASTER EGG: 5 clicks on logo changes palette =====
     let logoClicks = 0;
     document.getElementById('logoBtn').addEventListener('click', (e) => {
-      e.preventDefault();
-      logoClicks++;
+      e.preventDefault(); logoClicks++;
       if (logoClicks >= 5) {
-        document.body.classList.toggle('palette-shift');
-        logoClicks = 0;
+        document.body.classList.toggle('palette-shift'); logoClicks = 0;
         showToast(document.body.classList.contains('palette-shift') ? '✨ Фиолетовая ночь' : '🌿 Изумрудный сад');
       }
     });
 
-    // ===== PARALLAX ON HERO =====
     window.addEventListener('scroll', () => {
       const scrolled = window.scrollY;
       const hero = document.querySelector('section:first-of-type');
@@ -880,22 +606,26 @@
       }
     });
 
-    // ===== SMOOTH ANCHOR =====
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
         const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       });
     });
 
-    // ===== REVIEWS SYSTEM =====
+    // ==========================================
+    // ===== CLOUD REVIEWS SYSTEM (Pantry API) =====
+    // ==========================================
+    
+    const PANTRY_ID = 'f555e4e4-ca18-41fb-afd9-2717ff92f7bc'; 
+    const BASKET_NAME = 'veronika_reviews';
+    const API_URL = `https://getpantry.cloud/apiv1/pantry/${PANTRY_ID}/basket/${BASKET_NAME}`;
+
     const reviewsList = document.getElementById('reviewsList');
     const openReviewBtn = document.getElementById('openReviewBtn');
     const reviewFormContainer = document.getElementById('reviewFormContainer');
     const reviewForm = document.getElementById('reviewForm');
+    const submitBtn = document.getElementById('submitReviewBtn');
     const starBtns = document.querySelectorAll('.star-btn');
     const filterBtns = document.querySelectorAll('.filter-btn');
     const averageRatingEl = document.getElementById('averageRating');
@@ -903,52 +633,40 @@
     
     let currentRating = 0;
     let currentFilter = 'all';
-    
-    // Load reviews from localStorage or empty array
-    let reviews = JSON.parse(localStorage.getItem('veronika_reviews')) || [];
+    let globalReviews = [];
 
-    // --- Sync across tabs (Simulated Synchronization) ---
-    window.addEventListener('storage', (e) => {
-      if (e.key === 'veronika_reviews') {
-        reviews = JSON.parse(e.newValue) || [];
-        renderReviews();
+    // 1. Загрузка отзывов с сервера
+    async function fetchReviews() {
+      try {
+        const response = await fetch(API_URL);
+        if (response.status === 404) return [];
+        const data = await response.json();
+        return data.reviews || [];
+      } catch (error) {
+        console.error('Ошибка загрузки:', error);
+        return [];
       }
-    });
-
-    // Toggle form visibility
-    openReviewBtn.addEventListener('click', () => {
-      reviewFormContainer.classList.toggle('hidden');
-      if (!reviewFormContainer.classList.contains('hidden')) {
-        reviewFormContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    });
-
-    // Star rating interaction
-    starBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentRating = parseInt(btn.dataset.value);
-        updateStars(currentRating);
-      });
-      btn.addEventListener('mouseenter', () => {
-        updateStars(parseInt(btn.dataset.value));
-      });
-    });
-
-    document.getElementById('starRating').addEventListener('mouseleave', () => {
-      updateStars(currentRating);
-    });
-
-    function updateStars(rating) {
-      starBtns.forEach(btn => {
-        if (parseInt(btn.dataset.value) <= rating) {
-          btn.classList.add('active');
-        } else {
-          btn.classList.remove('active');
-        }
-      });
     }
 
-    // --- Filter Logic ---
+    // 2. Сохранение отзывов на сервер
+    async function saveReviews(reviews) {
+      const response = await fetch(API_URL, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reviews })
+      });
+      if (!response.ok) throw new Error('Network response was not ok');
+      return await response.json();
+    }
+
+    // 3. Инициализация и рендер
+    async function initReviews() {
+      reviewsList.innerHTML = '<p class="text-[var(--pudra)]/30 text-sm font-light italic text-center py-8">Загрузка отзывов...</p>';
+      globalReviews = await fetchReviews();
+      renderReviews();
+    }
+
+    // 4. Логика фильтров
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         filterBtns.forEach(b => b.classList.remove('active'));
@@ -958,21 +676,87 @@
       });
     });
 
-    // Submit review
-    reviewForm.addEventListener('submit', (e) => {
+    // 5. Отображение отзывов
+    function renderReviews() {
+      reviewsList.innerHTML = '';
+      
+      if (globalReviews.length > 0) {
+        const sum = globalReviews.reduce((acc, r) => acc + r.rating, 0);
+        averageRatingEl.textContent = (sum / globalReviews.length).toFixed(1);
+      } else {
+        averageRatingEl.textContent = '0.0';
+      }
+      reviewCountEl.textContent = globalReviews.length;
+
+      let filtered = globalReviews;
+      if (currentFilter === 'positive') filtered = globalReviews.filter(r => r.rating >= 4);
+      if (currentFilter === 'negative') filtered = globalReviews.filter(r => r.rating <= 3);
+
+      if (filtered.length === 0) {
+        const msg = currentFilter === 'all' ? 'Пока нет отзывов. Будьте первым!' : 'Нет отзывов в этой категории.';
+        reviewsList.innerHTML = `<p class="text-[var(--pudra)]/30 text-sm font-light italic text-center py-8">${msg}</p>`;
+        return;
+      }
+
+      filtered.forEach((review, index) => {
+        const stars = Array.from({ length: 5 }, (_, i) => 
+          `<span class="${i < review.rating ? 'text-[var(--gold)]' : 'text-[var(--pudra)]/20'}">★</span>`
+        ).join('');
+
+        const el = document.createElement('div');
+        el.className = 'glass rounded-2xl p-5 md:p-7';
+        el.style.animation = `fadeUp 0.5s ease-out forwards`;
+        el.style.animationDelay = `${index * 0.05}s`;
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+
+        el.innerHTML = `
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-1">${stars}</div>
+            <span class="font-mono text-[9px] text-[var(--pudra)]/20">${review.date}</span>
+          </div>
+          <p class="text-[var(--pudra)]/60 text-sm font-light leading-relaxed mb-4">«${review.text}»</p>
+          <span class="font-mono text-[10px] text-[var(--pudra)]/30 tracking-[0.1em]">— ${review.name}</span>
+        `;
+        reviewsList.appendChild(el);
+      });
+    }
+
+    // 6. Форма и звезды
+    openReviewBtn.addEventListener('click', () => {
+      reviewFormContainer.classList.toggle('hidden');
+      if (!reviewFormContainer.classList.contains('hidden')) {
+        reviewFormContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+
+    starBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentRating = parseInt(btn.dataset.value);
+        updateStars(currentRating);
+      });
+      btn.addEventListener('mouseenter', () => updateStars(parseInt(btn.dataset.value)));
+    });
+    document.getElementById('starRating').addEventListener('mouseleave', () => updateStars(currentRating));
+
+    function updateStars(rating) {
+      starBtns.forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.value) <= rating);
+      });
+    }
+
+    // 7. Отправка формы
+    reviewForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       
       const name = document.getElementById('reviewName').value.trim();
       const text = document.getElementById('reviewText').value.trim();
 
-      if (currentRating === 0) {
-        showToast('Поставьте оценку');
-        return;
-      }
-      if (!name || !text) {
-        showToast('Заполните все поля');
-        return;
-      }
+      if (currentRating === 0) return showToast('Поставьте оценку');
+      if (!name || !text) return showToast('Заполните все поля');
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Отправка...';
 
       const newReview = {
         id: Date.now(),
@@ -982,78 +766,29 @@
         date: new Date().toLocaleDateString('ru-RU')
       };
 
-      reviews.unshift(newReview); // Add to beginning
-      localStorage.setItem('veronika_reviews', JSON.stringify(reviews));
+      try {
+        const latestReviews = await fetchReviews();
+        latestReviews.unshift(newReview);
+        await saveReviews(latestReviews);
 
-      // Reset form
-      reviewForm.reset();
-      currentRating = 0;
-      updateStars(0);
-      reviewFormContainer.classList.add('hidden');
-      
-      renderReviews();
-      showToast('Спасибо за отзыв! ✨');
+        globalReviews = latestReviews;
+        renderReviews();
+
+        reviewForm.reset();
+        currentRating = 0;
+        updateStars(0);
+        reviewFormContainer.classList.add('hidden');
+        showToast('Спасибо за отзыв! ✨');
+      } catch (error) {
+        console.error(error);
+        showToast('Ошибка сети. Попробуйте позже.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Отправить';
+      }
     });
 
-    // --- Calculate Average Rating ---
-    function calculateAverage() {
-      if (reviews.length === 0) return '0.0';
-      const sum = reviews.reduce((acc, r) => acc + r.rating, 0);
-      const avg = sum / reviews.length;
-      return avg.toFixed(1);
-    }
-
-    // Render reviews to DOM
-    function renderReviews() {
-      reviewsList.innerHTML = '';
-      
-      // Update stats
-      reviewCountEl.textContent = reviews.length;
-      averageRatingEl.textContent = calculateAverage();
-
-      // Filter reviews
-      let filteredReviews = reviews;
-      if (currentFilter === 'positive') {
-        filteredReviews = reviews.filter(r => r.rating >= 4);
-      } else if (currentFilter === 'negative') {
-        filteredReviews = reviews.filter(r => r.rating <= 3);
-      }
-
-      if (filteredReviews.length === 0) {
-        const emptyMsg = currentFilter === 'all' 
-          ? 'Пока нет отзывов. Будьте первым!' 
-          : 'Нет отзывов в этой категории.';
-        reviewsList.innerHTML = `<p class="text-[var(--pudra)]/30 text-sm font-light italic text-center py-8">${emptyMsg}</p>`;
-        return;
-      }
-
-      filteredReviews.forEach((review, index) => {
-        const starsHtml = Array.from({ length: 5 }, (_, i) => 
-          `<span class="${i < review.rating ? 'text-[var(--gold)]' : 'text-[var(--pudra)]/20'}">★</span>`
-        ).join('');
-
-        const reviewEl = document.createElement('div');
-        reviewEl.className = 'glass rounded-2xl p-5 md:p-7';
-        reviewEl.style.animation = `fadeUp 0.5s ease-out forwards`;
-        reviewEl.style.animationDelay = `${index * 0.05}s`;
-        reviewEl.style.opacity = '0';
-        reviewEl.style.transform = 'translateY(20px)';
-
-        reviewEl.innerHTML = `
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-1">${starsHtml}</div>
-            <span class="font-mono text-[9px] text-[var(--pudra)]/20">${review.date}</span>
-          </div>
-          <p class="text-[var(--pudra)]/60 text-sm font-light leading-relaxed mb-4">«${review.text}»</p>
-          <span class="font-mono text-[10px] text-[var(--pudra)]/30 tracking-[0.1em]">— ${review.name}</span>
-        `;
-        
-        reviewsList.appendChild(reviewEl);
-      });
-    }
-
-    // Initial render
-    renderReviews();
+    initReviews();
 
   </script>
 </body>
