@@ -146,17 +146,6 @@
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
 
-    .star-btn { transition: transform 0.2s, color 0.2s; cursor: pointer; color: rgba(232, 221, 211, 0.2); }
-    .star-btn:hover, .star-btn.active { color: var(--gold); transform: scale(1.15); }
-    
-    .filter-btn {
-      padding: 8px 16px; border-radius: 12px; font-family: 'JetBrains Mono', monospace; font-size: 10px;
-      text-transform: uppercase; letter-spacing: 0.1em; border: 1px solid rgba(255, 255, 255, 0.1);
-      color: rgba(232, 221, 211, 0.5); transition: all 0.3s; cursor: pointer;
-    }
-    .filter-btn:hover { border-color: rgba(201, 169, 110, 0.4); color: var(--gold); }
-    .filter-btn.active { background: var(--gold); color: var(--emerald-deep); border-color: var(--gold); font-weight: 600; }
-
     body.palette-shift {
       --emerald-deep: #1A0B2B; --emerald-mid: #2D1A4D; --emerald-soft: #3D2B5E;
       --gold: #D4A0FF; --gold-light: #E8C8FF; --gold-dark: #A870D4; --pudra: #E8D3F5;
@@ -196,7 +185,6 @@
       <div class="hidden md:flex items-center gap-8">
         <a href="#configurator" class="nav-link font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--pudra)]/60">Конфигуратор</a>
         <a href="#services" class="nav-link font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--pudra)]/60">Услуги</a>
-        <a href="#masters" class="nav-link font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--pudra)]/60">Отзывы</a>
         <a href="#contacts" class="nav-link font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--pudra)]/60">Контакты</a>
       </div>
       <a href="tel:+79881537903" class="magnetic-btn hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[var(--gold)] to-[var(--gold-dark)] text-[var(--emerald-deep)] font-mono text-[11px] font-semibold tracking-[0.05em] hover:shadow-[0_0_30px_rgba(201,169,110,0.4)]">
@@ -210,7 +198,6 @@
     <div id="mobileMenu" class="hidden md:hidden bg-[var(--emerald-deep)]/95 backdrop-blur-xl border-t border-white/[0.06] px-4 py-6 flex flex-col gap-4 text-center">
       <a href="#configurator" class="nav-link font-mono text-xs uppercase tracking-[0.2em] text-[var(--pudra)]/60 py-2">Конфигуратор</a>
       <a href="#services" class="nav-link font-mono text-xs uppercase tracking-[0.2em] text-[var(--pudra)]/60 py-2">Услуги</a>
-      <a href="#masters" class="nav-link font-mono text-xs uppercase tracking-[0.2em] text-[var(--pudra)]/60 py-2">Отзывы</a>
       <a href="#contacts" class="nav-link font-mono text-xs uppercase tracking-[0.2em] text-[var(--pudra)]/60 py-2">Контакты</a>
       <a href="tel:+79881537903" class="mt-2 px-5 py-3 rounded-full bg-gradient-to-r from-[var(--gold)] to-[var(--gold-dark)] text-[var(--emerald-deep)] font-mono text-xs font-semibold tracking-[0.05em]">+7 988 153-79-03</a>
     </div>
@@ -361,71 +348,6 @@
     </div>
   </section>
 
-  <!-- REVIEWS -->
-  <section id="masters" class="relative z-10 py-24 md:py-32 px-4 md:px-10">
-    <div class="max-w-6xl mx-auto">
-      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-        <div class="reveal lg:sticky lg:top-32">
-          <span class="font-mono text-[10px] uppercase tracking-[0.3em] text-[var(--gold)]/60 block mb-4">Нам доверяют</span>
-          <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[0.95] mb-10">Цифры,<br />которые<br /><span class="bg-gradient-to-r from-[var(--gold)] to-[var(--gold-light)] bg-clip-text text-transparent">говорят</span></h2>
-          <div class="space-y-8">
-            <div class="flex items-end gap-4">
-              <span class="font-heading text-5xl md:text-6xl font-extrabold text-[var(--gold)] counter" data-target="19">0</span>
-              <span class="font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--pudra)]/40 pb-2">лет опыта</span>
-            </div>
-            <div class="flex items-end gap-4">
-              <span class="font-heading text-5xl md:text-6xl font-extrabold text-[var(--gold)]" id="averageRating">—</span>
-              <span class="font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--pudra)]/40 pb-2">рейтинг · <span id="reviewCount">0</span> отзывов</span>
-            </div>
-            <div class="flex items-end gap-4">
-              <span class="font-heading text-5xl md:text-6xl font-extrabold text-[var(--gold)] counter" data-target="30">0</span>
-              <span class="font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--pudra)]/40 pb-2">+ услуг в прайсе</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="reveal" style="transition-delay: 0.1s;">
-          <button id="openReviewBtn" class="w-full mb-4 py-4 rounded-xl border border-[var(--gold)]/30 text-[var(--gold-light)] font-mono text-[11px] font-bold tracking-[0.1em] uppercase hover:bg-[var(--gold)]/10 transition-colors">Оставить отзыв</button>
-          
-          <div class="flex flex-wrap gap-2 mb-8" id="reviewFilters">
-            <button class="filter-btn active" data-filter="all">Все</button>
-            <button class="filter-btn" data-filter="positive">Положительные</button>
-            <button class="filter-btn" data-filter="negative">Отрицательные</button>
-          </div>
-
-          <div id="reviewFormContainer" class="hidden mb-8 glass rounded-2xl p-5 md:p-7 border border-[var(--gold)]/20">
-            <h3 class="font-heading text-lg font-semibold mb-5 text-[var(--gold-light)]">Ваш отзыв</h3>
-            <form id="reviewForm" class="space-y-4">
-              <div>
-                <label class="block font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/50 mb-2">Оценка</label>
-                <div class="flex gap-2" id="starRating">
-                  <span class="star-btn" data-value="1"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-                  <span class="star-btn" data-value="2"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-                  <span class="star-btn" data-value="3"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-                  <span class="star-btn" data-value="4"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-                  <span class="star-btn" data-value="5"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
-                </div>
-              </div>
-              <div>
-                <label class="block font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/50 mb-2">Имя</label>
-                <input type="text" id="reviewName" required placeholder="Как к вам обращаться?" class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-sm text-[var(--cream)] placeholder-[var(--pudra)]/20 focus:outline-none focus:border-[var(--gold)]/50 transition-colors">
-              </div>
-              <div>
-                <label class="block font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/50 mb-2">Текст отзыва</label>
-                <textarea id="reviewText" required rows="4" placeholder="Поделитесь впечатлениями..." class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-sm text-[var(--cream)] placeholder-[var(--pudra)]/20 focus:outline-none focus:border-[var(--gold)]/50 transition-colors resize-none"></textarea>
-              </div>
-              <button type="submit" id="submitReviewBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[var(--gold)] to-[var(--gold-dark)] text-[var(--emerald-deep)] font-mono text-[11px] font-bold tracking-[0.1em] uppercase hover:shadow-[0_0_30px_rgba(201,169,110,0.4)] transition-shadow mt-2 disabled:opacity-50 disabled:cursor-not-allowed">Отправить</button>
-            </form>
-          </div>
-
-          <div id="reviewsList" class="space-y-4 md:space-y-5">
-            <p class="text-[var(--pudra)]/30 text-sm font-light italic text-center py-8">Загрузка отзывов...</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- CTA & FOOTER -->
   <section id="contacts" class="relative z-10 py-16 md:py-20 px-4 md:px-10">
     <div class="max-w-6xl mx-auto">
@@ -453,7 +375,6 @@
       <div class="flex flex-wrap items-center justify-center gap-5 md:gap-8">
         <a href="#configurator" class="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/30 hover:text-[var(--gold)] transition-colors">Конфигуратор</a>
         <a href="#services" class="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/30 hover:text-[var(--gold)] transition-colors">Услуги</a>
-        <a href="#masters" class="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/30 hover:text-[var(--gold)] transition-colors">Отзывы</a>
         <a href="#contacts" class="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/30 hover:text-[var(--gold)] transition-colors">Контакты</a>
       </div>
       <span class="font-mono text-[9px] text-[var(--pudra)]/15 tracking-[0.1em]">© 2026 · Салон красоты «Вероника»</span>
@@ -486,7 +407,7 @@
         requestAnimationFrame(animateRing);
       }
       animateRing();
-      document.querySelectorAll('a, button, .service-chip, .magnetic-btn, .filter-btn, input, textarea').forEach(el => {
+      document.querySelectorAll('a, button, .service-chip, .magnetic-btn, input, textarea').forEach(el => {
         el.addEventListener('mouseenter', () => {
           cursorRing.classList.add('hover'); cursorDot.classList.add('hover');
           if (el.tagName === 'BUTTON' || el.classList.contains('magnetic-btn')) { cursorLabel.classList.add('visible'); cursorLabel.textContent = 'Click'; }
@@ -612,184 +533,6 @@
         if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       });
     });
-
-    // ==========================================
-    // ===== CLOUD REVIEWS SYSTEM (Pantry API) =====
-    // ==========================================
-    
-    const PANTRY_ID = 'f555e4e4-ca18-41fb-afd9-2717ff92f7bc'; 
-    const BASKET_NAME = 'veronika_reviews';
-    const API_URL = `https://getpantry.cloud/apiv1/pantry/${PANTRY_ID}/basket/${BASKET_NAME}`;
-
-    const reviewsList = document.getElementById('reviewsList');
-    const openReviewBtn = document.getElementById('openReviewBtn');
-    const reviewFormContainer = document.getElementById('reviewFormContainer');
-    const reviewForm = document.getElementById('reviewForm');
-    const submitBtn = document.getElementById('submitReviewBtn');
-    const starBtns = document.querySelectorAll('.star-btn');
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const averageRatingEl = document.getElementById('averageRating');
-    const reviewCountEl = document.getElementById('reviewCount');
-    
-    let currentRating = 0;
-    let currentFilter = 'all';
-    let globalReviews = [];
-
-    // 1. Загрузка отзывов с сервера
-    async function fetchReviews() {
-      try {
-        const response = await fetch(API_URL);
-        if (response.status === 404) return [];
-        const data = await response.json();
-        return data.reviews || [];
-      } catch (error) {
-        console.error('Ошибка загрузки:', error);
-        return [];
-      }
-    }
-
-    // 2. Сохранение отзывов на сервер
-    async function saveReviews(reviews) {
-      const response = await fetch(API_URL, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ reviews })
-      });
-      if (!response.ok) throw new Error('Network response was not ok');
-      return await response.json();
-    }
-
-    // 3. Инициализация и рендер
-    async function initReviews() {
-      reviewsList.innerHTML = '<p class="text-[var(--pudra)]/30 text-sm font-light italic text-center py-8">Загрузка отзывов...</p>';
-      globalReviews = await fetchReviews();
-      renderReviews();
-    }
-
-    // 4. Логика фильтров
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFilter = btn.dataset.filter;
-        renderReviews();
-      });
-    });
-
-    // 5. Отображение отзывов
-    function renderReviews() {
-      reviewsList.innerHTML = '';
-      
-      if (globalReviews.length > 0) {
-        const sum = globalReviews.reduce((acc, r) => acc + r.rating, 0);
-        averageRatingEl.textContent = (sum / globalReviews.length).toFixed(1);
-      } else {
-        averageRatingEl.textContent = '0.0';
-      }
-      reviewCountEl.textContent = globalReviews.length;
-
-      let filtered = globalReviews;
-      if (currentFilter === 'positive') filtered = globalReviews.filter(r => r.rating >= 4);
-      if (currentFilter === 'negative') filtered = globalReviews.filter(r => r.rating <= 3);
-
-      if (filtered.length === 0) {
-        const msg = currentFilter === 'all' ? 'Пока нет отзывов. Будьте первым!' : 'Нет отзывов в этой категории.';
-        reviewsList.innerHTML = `<p class="text-[var(--pudra)]/30 text-sm font-light italic text-center py-8">${msg}</p>`;
-        return;
-      }
-
-      filtered.forEach((review, index) => {
-        const stars = Array.from({ length: 5 }, (_, i) => 
-          `<span class="${i < review.rating ? 'text-[var(--gold)]' : 'text-[var(--pudra)]/20'}">★</span>`
-        ).join('');
-
-        const el = document.createElement('div');
-        el.className = 'glass rounded-2xl p-5 md:p-7';
-        el.style.animation = `fadeUp 0.5s ease-out forwards`;
-        el.style.animationDelay = `${index * 0.05}s`;
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-
-        el.innerHTML = `
-          <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-1">${stars}</div>
-            <span class="font-mono text-[9px] text-[var(--pudra)]/20">${review.date}</span>
-          </div>
-          <p class="text-[var(--pudra)]/60 text-sm font-light leading-relaxed mb-4">«${review.text}»</p>
-          <span class="font-mono text-[10px] text-[var(--pudra)]/30 tracking-[0.1em]">— ${review.name}</span>
-        `;
-        reviewsList.appendChild(el);
-      });
-    }
-
-    // 6. Форма и звезды
-    openReviewBtn.addEventListener('click', () => {
-      reviewFormContainer.classList.toggle('hidden');
-      if (!reviewFormContainer.classList.contains('hidden')) {
-        reviewFormContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    });
-
-    starBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentRating = parseInt(btn.dataset.value);
-        updateStars(currentRating);
-      });
-      btn.addEventListener('mouseenter', () => updateStars(parseInt(btn.dataset.value)));
-    });
-    document.getElementById('starRating').addEventListener('mouseleave', () => updateStars(currentRating));
-
-    function updateStars(rating) {
-      starBtns.forEach(btn => {
-        btn.classList.toggle('active', parseInt(btn.dataset.value) <= rating);
-      });
-    }
-
-    // 7. Отправка формы
-    reviewForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      
-      const name = document.getElementById('reviewName').value.trim();
-      const text = document.getElementById('reviewText').value.trim();
-
-      if (currentRating === 0) return showToast('Поставьте оценку');
-      if (!name || !text) return showToast('Заполните все поля');
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Отправка...';
-
-      const newReview = {
-        id: Date.now(),
-        name: name,
-        text: text,
-        rating: currentRating,
-        date: new Date().toLocaleDateString('ru-RU')
-      };
-
-      try {
-        const latestReviews = await fetchReviews();
-        latestReviews.unshift(newReview);
-        await saveReviews(latestReviews);
-
-        globalReviews = latestReviews;
-        renderReviews();
-
-        reviewForm.reset();
-        currentRating = 0;
-        updateStars(0);
-        reviewFormContainer.classList.add('hidden');
-        showToast('Спасибо за отзыв! ✨');
-      } catch (error) {
-        console.error(error);
-        showToast('Ошибка сети. Попробуйте позже.');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Отправить';
-      }
-    });
-
-    initReviews();
-
   </script>
 </body>
 </html>
