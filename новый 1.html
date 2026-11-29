@@ -147,18 +147,25 @@
       --gold: var(--silver); --gold-light: var(--silver-light); --gold-dark: var(--silver-dark);
     }
 
-    /* ——— Gallery (CSS Art) ——— */
-    .css-art { position: relative; overflow: hidden; border-radius: 1rem; background: var(--charcoal); }
-    .css-art::before {
-      content: ''; position: absolute; inset: 0; opacity: 0.8;
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .css-art:hover::before { transform: scale(1.1); }
+    /* ——— Gallery & Lightbox ——— */
+    .gallery-item { cursor: pointer; overflow: hidden; border-radius: 1rem; position: relative; }
+    .gallery-item img, .gallery-item video { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); width: 100%; height: 100%; object-fit: cover; }
+    .gallery-item:hover img, .gallery-item:hover video { transform: scale(1.05); }
     
-    .art-1::before { background: radial-gradient(circle at 30% 30%, var(--gold), transparent 50%), linear-gradient(135deg, #111 20%, #222 100%); }
-    .art-2::before { background: conic-gradient(from 45deg at 50% 50%, var(--gold-dark), var(--charcoal), var(--gold-light), var(--charcoal), var(--gold-dark)); }
-    .art-3::before { background: repeating-linear-gradient(45deg, var(--charcoal), var(--charcoal) 10px, var(--gold-dark) 10px, var(--gold-dark) 20px); opacity: 0.3; }
-    .art-4::before { background: radial-gradient(ellipse at bottom right, var(--gold-light), transparent 60%), radial-gradient(ellipse at top left, var(--charcoal), transparent 70%); }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100000; background: rgba(5, 5, 5, 0.95);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    .lightbox.active { opacity: 1; pointer-events: auto; }
+    .lightbox-content { max-width: 90vw; max-height: 90vh; position: relative; }
+    .lightbox-content img, .lightbox-content video { max-width: 90vw; max-height: 90vh; border-radius: 1rem; box-shadow: 0 0 50px rgba(0,0,0,0.8); }
+    .lightbox-close {
+      position: absolute; top: -40px; right: 0; color: var(--gold); cursor: pointer;
+      background: none; border: none; font-size: 30px; transition: transform 0.3s;
+    }
+    .lightbox-close:hover { transform: rotate(90deg); }
 
     @media (max-width: 768px) {
       body { cursor: auto; }
@@ -416,63 +423,35 @@
       </div>
       
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-        <!-- Абстрактная карточка 1 -->
-        <div class="css-art art-1 glass reveal aspect-[4/5] cursor-pointer group">
-          <div class="absolute inset-0 flex items-end p-6 bg-gradient-to-t from-black/80 to-transparent">
-            <div>
-              <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--gold)] block mb-1">Причёска</span>
-              <h4 class="font-heading text-lg text-white font-semibold tracking-tight">Вечерняя укладка</h4>
-            </div>
-          </div>
+        <!-- Фото 1 -->
+        <div class="gallery-item glass reveal aspect-[4/5]" onclick="openLightbox('photo1.jpg', 'image')">
+          <img src="photo1.jpg" alt="Работа мастера 1" loading="lazy" />
         </div>
-        <!-- Абстрактная карточка 2 -->
-        <div class="css-art art-2 glass reveal aspect-square cursor-pointer group" style="transition-delay: 0.1s">
-          <div class="absolute inset-0 flex items-end p-6 bg-gradient-to-t from-black/80 to-transparent">
-            <div>
-              <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--gold)] block mb-1">Окрашивание</span>
-              <h4 class="font-heading text-lg text-white font-semibold tracking-tight">Балаяж</h4>
-            </div>
-          </div>
+        <!-- Фото 2 -->
+        <div class="gallery-item glass reveal aspect-square" style="transition-delay: 0.1s" onclick="openLightbox('photo2.jpg', 'image')">
+          <img src="photo2.jpg" alt="Работа мастера 2" loading="lazy" />
         </div>
-        <!-- Абстрактная карточка 3 -->
-        <div class="css-art art-3 glass reveal aspect-square cursor-pointer group" style="transition-delay: 0.2s">
-          <div class="absolute inset-0 flex items-end p-6 bg-gradient-to-t from-black/80 to-transparent">
-            <div>
-              <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--gold)] block mb-1">Мужской зал</span>
-              <h4 class="font-heading text-lg text-white font-semibold tracking-tight">Моделирование бороды</h4>
+        <!-- Видео -->
+        <div class="gallery-item glass reveal aspect-square" style="transition-delay: 0.2s" onclick="openLightbox('video1.mp4', 'video')">
+          <div class="w-full h-full flex items-center justify-center bg-[var(--charcoal)] relative">
+            <div class="absolute inset-0 bg-black/40 flex items-center justify-center z-10 hover:bg-black/20 transition-colors">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="var(--gold)"><path d="M8 5v14l11-7z"/></svg>
             </div>
-          </div>
-        </div>
-        <!-- Абстрактная карточка 4 -->
-        <div class="css-art art-4 glass reveal aspect-square cursor-pointer group" style="transition-delay: 0.3s">
-          <div class="absolute inset-0 flex items-end p-6 bg-gradient-to-t from-black/80 to-transparent">
-            <div>
-              <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--gold)] block mb-1">Ногти</span>
-              <h4 class="font-heading text-lg text-white font-semibold tracking-tight">Френч-дизайн</h4>
-            </div>
-          </div>
-        </div>
-        <!-- Абстрактная карточка 5 -->
-        <div class="css-art art-1 glass reveal aspect-square cursor-pointer group" style="transition-delay: 0.4s">
-          <div class="absolute inset-0 flex items-end p-6 bg-gradient-to-t from-black/80 to-transparent">
-            <div>
-              <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--gold)] block mb-1">Детский зал</span>
-              <h4 class="font-heading text-lg text-white font-semibold tracking-tight">Весёлая стрижка</h4>
-            </div>
-          </div>
-        </div>
-        <!-- Абстрактная карточка 6 -->
-        <div class="css-art art-2 glass reveal aspect-[4/5] cursor-pointer group" style="transition-delay: 0.5s">
-          <div class="absolute inset-0 flex items-end p-6 bg-gradient-to-t from-black/80 to-transparent">
-            <div>
-              <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--gold)] block mb-1">Свадебный стиль</span>
-              <h4 class="font-heading text-lg text-white font-semibold tracking-tight">Образ невесты</h4>
-            </div>
+            <video src="video1.mp4" class="w-full h-full object-cover opacity-70" muted loop></video>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+      <img id="lightbox-img" src="" alt="Просмотр" class="hidden" />
+      <video id="lightbox-video" src="" controls class="hidden" playsinline></video>
+    </div>
+  </div>
 
   <!-- CTA & FOOTER -->
   <section id="contacts" class="relative z-10 py-16 md:py-20 px-4 md:px-10">
@@ -657,6 +636,42 @@
         const target = document.querySelector(this.getAttribute('href'));
         if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       });
+    });
+
+    // ===== LIGHTBOX =====
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxVideo = document.getElementById('lightbox-video');
+
+    function openLightbox(src, type) {
+      if (type === 'image') {
+        lightboxImg.src = src;
+        lightboxImg.classList.remove('hidden');
+        lightboxVideo.classList.add('hidden');
+        lightboxVideo.pause();
+      } else if (type === 'video') {
+        lightboxVideo.src = src;
+        lightboxVideo.classList.remove('hidden');
+        lightboxImg.classList.add('hidden');
+        lightboxVideo.play();
+      }
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(e) {
+      if (e) e.preventDefault();
+      lightbox.classList.remove('active');
+      lightboxVideo.pause();
+      setTimeout(() => {
+        lightboxImg.src = '';
+        lightboxVideo.src = '';
+      }, 300);
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
     });
   </script>
 </body>
