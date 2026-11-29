@@ -47,10 +47,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    ::selection {
-      background: var(--gold);
-      color: var(--emerald-deep);
-    }
+    ::selection { background: var(--gold); color: var(--emerald-deep); }
 
     .font-heading { font-family: 'Unbounded', sans-serif; }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
@@ -151,6 +148,26 @@
       --gold: #D4A0FF; --gold-light: #E8C8FF; --gold-dark: #A870D4; --pudra: #E8D3F5;
     }
 
+    /* ——— Gallery (Lightbox) ——— */
+    .gallery-item { cursor: pointer; overflow: hidden; border-radius: 1rem; position: relative; }
+    .gallery-item img, .gallery-item video { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); width: 100%; height: 100%; object-fit: cover; }
+    .gallery-item:hover img, .gallery-item:hover video { transform: scale(1.05); }
+    
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100000; background: rgba(11, 43, 38, 0.95);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    .lightbox.active { opacity: 1; pointer-events: auto; }
+    .lightbox-content { max-width: 90vw; max-height: 90vh; position: relative; }
+    .lightbox-content img, .lightbox-content video { max-width: 90vw; max-height: 90vh; border-radius: 1rem; box-shadow: 0 0 50px rgba(0,0,0,0.5); }
+    .lightbox-close {
+      position: absolute; top: -40px; right: 0; color: var(--gold); cursor: pointer;
+      background: none; border: none; font-size: 30px; transition: transform 0.3s;
+    }
+    .lightbox-close:hover { transform: rotate(90deg); }
+
     @media (max-width: 768px) {
       body { cursor: auto; }
       .cursor-dot, .cursor-ring, .cursor-label { display: none !important; }
@@ -185,6 +202,7 @@
       <div class="hidden md:flex items-center gap-8">
         <a href="#configurator" class="nav-link font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--pudra)]/60">Конфигуратор</a>
         <a href="#services" class="nav-link font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--pudra)]/60">Услуги</a>
+        <a href="#gallery" class="nav-link font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--pudra)]/60">Портфолио</a>
         <a href="#contacts" class="nav-link font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--pudra)]/60">Контакты</a>
       </div>
       <a href="tel:+79881537903" class="magnetic-btn hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[var(--gold)] to-[var(--gold-dark)] text-[var(--emerald-deep)] font-mono text-[11px] font-semibold tracking-[0.05em] hover:shadow-[0_0_30px_rgba(201,169,110,0.4)]">
@@ -198,6 +216,7 @@
     <div id="mobileMenu" class="hidden md:hidden bg-[var(--emerald-deep)]/95 backdrop-blur-xl border-t border-white/[0.06] px-4 py-6 flex flex-col gap-4 text-center">
       <a href="#configurator" class="nav-link font-mono text-xs uppercase tracking-[0.2em] text-[var(--pudra)]/60 py-2">Конфигуратор</a>
       <a href="#services" class="nav-link font-mono text-xs uppercase tracking-[0.2em] text-[var(--pudra)]/60 py-2">Услуги</a>
+      <a href="#gallery" class="nav-link font-mono text-xs uppercase tracking-[0.2em] text-[var(--pudra)]/60 py-2">Портфолио</a>
       <a href="#contacts" class="nav-link font-mono text-xs uppercase tracking-[0.2em] text-[var(--pudra)]/60 py-2">Контакты</a>
       <a href="tel:+79881537903" class="mt-2 px-5 py-3 rounded-full bg-gradient-to-r from-[var(--gold)] to-[var(--gold-dark)] text-[var(--emerald-deep)] font-mono text-xs font-semibold tracking-[0.05em]">+7 988 153-79-03</a>
     </div>
@@ -348,6 +367,55 @@
     </div>
   </section>
 
+  <!-- GALLERY -->
+  <section id="gallery" class="relative z-10 py-24 md:py-32 px-4 md:px-10">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal mb-16 md:mb-20 text-center">
+        <span class="font-mono text-[10px] uppercase tracking-[0.3em] text-[var(--gold)]/60 block mb-4">Наши работы</span>
+        <h2 class="font-heading text-3xl md:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[0.95]">
+          Результаты,<br /><span class="bg-gradient-to-r from-[var(--gold)] to-[var(--gold-light)] bg-clip-text text-transparent">которые говорят</span>
+        </h2>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        <!-- Фото 1 (Замени путь на свой) -->
+        <div class="gallery-item glass reveal aspect-[4/5]" onclick="openLightbox('images/photo1.jpg', 'image')">
+          <img src="images/photo1.jpg" alt="Работа мастера 1" loading="lazy" />
+        </div>
+        <!-- Фото 2 (Замени путь на свой) -->
+        <div class="gallery-item glass reveal aspect-square" style="transition-delay: 0.1s" onclick="openLightbox('images/photo2.jpg', 'image')">
+          <img src="images/photo2.jpg" alt="Работа мастера 2" loading="lazy" />
+        </div>
+        <!-- Видео (Замени путь на свой) -->
+        <div class="gallery-item glass reveal aspect-square" style="transition-delay: 0.2s" onclick="openLightbox('images/video1.mp4', 'video')">
+          <div class="w-full h-full flex items-center justify-center bg-[var(--emerald-mid)] relative">
+            <div class="absolute inset-0 bg-black/40 flex items-center justify-center z-10">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="var(--gold)"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <!-- Постер для видео (опционально) -->
+            <video src="images/video1.mp4" class="w-full h-full object-cover opacity-50" muted loop></video>
+          </div>
+        </div>
+        <!-- Дополнительные ячейки (можно скопировать и вставить свои) -->
+        <div class="gallery-item glass reveal aspect-square" style="transition-delay: 0.3s" onclick="openLightbox('images/photo3.jpg', 'image')">
+          <img src="images/photo3.jpg" alt="Работа мастера 3" loading="lazy" />
+        </div>
+        <div class="gallery-item glass reveal aspect-[4/5]" style="transition-delay: 0.4s" onclick="openLightbox('images/photo4.jpg', 'image')">
+          <img src="images/photo4.jpg" alt="Работа мастера 4" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+      <img id="lightbox-img" src="" alt="Просмотр" class="hidden" />
+      <video id="lightbox-video" src="" controls class="hidden" playsinline></video>
+    </div>
+  </div>
+
   <!-- CTA & FOOTER -->
   <section id="contacts" class="relative z-10 py-16 md:py-20 px-4 md:px-10">
     <div class="max-w-6xl mx-auto">
@@ -375,6 +443,7 @@
       <div class="flex flex-wrap items-center justify-center gap-5 md:gap-8">
         <a href="#configurator" class="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/30 hover:text-[var(--gold)] transition-colors">Конфигуратор</a>
         <a href="#services" class="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/30 hover:text-[var(--gold)] transition-colors">Услуги</a>
+        <a href="#gallery" class="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/30 hover:text-[var(--gold)] transition-colors">Портфолио</a>
         <a href="#contacts" class="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/30 hover:text-[var(--gold)] transition-colors">Контакты</a>
       </div>
       <span class="font-mono text-[9px] text-[var(--pudra)]/15 tracking-[0.1em]">© 2026 · Салон красоты «Вероника»</span>
@@ -384,7 +453,7 @@
   <div class="toast" id="toast">Уведомление</div>
 
   <script>
-    // ===== UI SCRIPTS (Menu, Cursor, Reveal, Configurator) =====
+    // ===== UI SCRIPTS =====
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
@@ -407,10 +476,13 @@
         requestAnimationFrame(animateRing);
       }
       animateRing();
-      document.querySelectorAll('a, button, .service-chip, .magnetic-btn, input, textarea').forEach(el => {
+      document.querySelectorAll('a, button, .service-chip, .magnetic-btn, .gallery-item, input, textarea').forEach(el => {
         el.addEventListener('mouseenter', () => {
           cursorRing.classList.add('hover'); cursorDot.classList.add('hover');
-          if (el.tagName === 'BUTTON' || el.classList.contains('magnetic-btn')) { cursorLabel.classList.add('visible'); cursorLabel.textContent = 'Click'; }
+          if (el.tagName === 'BUTTON' || el.classList.contains('magnetic-btn') || el.classList.contains('gallery-item')) { 
+            cursorLabel.classList.add('visible'); 
+            cursorLabel.textContent = 'View'; 
+          }
         });
         el.addEventListener('mouseleave', () => { cursorRing.classList.remove('hover'); cursorDot.classList.remove('hover'); cursorLabel.classList.remove('visible'); });
       });
@@ -428,26 +500,6 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-    const counterObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const el = entry.target;
-          const target = parseFloat(el.dataset.target);
-          const start = performance.now();
-          function update(now) {
-            const elapsed = now - start;
-            const progress = Math.min(elapsed / 1600, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            el.textContent = Math.round(eased * target);
-            if (progress < 1) requestAnimationFrame(update);
-          }
-          requestAnimationFrame(update);
-          counterObserver.unobserve(el);
-        }
-      });
-    }, { threshold: 0.5 });
-    document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
-
     if (isDesktop) {
       document.querySelectorAll('.magnetic-btn').forEach(btn => {
         btn.addEventListener('mousemove', (e) => {
@@ -460,6 +512,7 @@
       });
     }
 
+    // ===== CONFIGURATOR =====
     let selectedServices = [];
     document.querySelectorAll('.service-chip').forEach(chip => {
       chip.addEventListener('click', () => {
@@ -532,6 +585,42 @@
         const target = document.querySelector(this.getAttribute('href'));
         if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       });
+    });
+
+    // ===== LIGHTBOX =====
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxVideo = document.getElementById('lightbox-video');
+
+    function openLightbox(src, type) {
+      if (type === 'image') {
+        lightboxImg.src = src;
+        lightboxImg.classList.remove('hidden');
+        lightboxVideo.classList.add('hidden');
+        lightboxVideo.pause();
+      } else if (type === 'video') {
+        lightboxVideo.src = src;
+        lightboxVideo.classList.remove('hidden');
+        lightboxImg.classList.add('hidden');
+        lightboxVideo.play();
+      }
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden'; // Запрет скролла
+    }
+
+    function closeLightbox(e) {
+      if (e) e.preventDefault();
+      lightbox.classList.remove('active');
+      lightboxVideo.pause();
+      setTimeout(() => {
+        lightboxImg.src = '';
+        lightboxVideo.src = '';
+      }, 300);
+      document.body.style.overflow = ''; // Возврат скролла
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
     });
   </script>
 </body>
