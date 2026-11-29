@@ -378,30 +378,22 @@
       </div>
       
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-        <!-- Фото 1 (Замени путь на свой) -->
-        <div class="gallery-item glass reveal aspect-[4/5]" onclick="openLightbox('images/photo1.jpg', 'image')">
-          <img src="images/photo1.jpg" alt="Работа мастера 1" loading="lazy" />
+        <!-- Фото 1 -->
+        <div class="gallery-item glass reveal aspect-[4/5]" onclick="openLightbox('photo1.jpg', 'image')">
+          <img src="photo1.jpg" alt="Работа мастера 1" loading="lazy" />
         </div>
-        <!-- Фото 2 (Замени путь на свой) -->
-        <div class="gallery-item glass reveal aspect-square" style="transition-delay: 0.1s" onclick="openLightbox('images/photo2.jpg', 'image')">
-          <img src="images/photo2.jpg" alt="Работа мастера 2" loading="lazy" />
+        <!-- Фото 2 -->
+        <div class="gallery-item glass reveal aspect-square" style="transition-delay: 0.1s" onclick="openLightbox('photo2.jpg', 'image')">
+          <img src="photo2.jpg" alt="Работа мастера 2" loading="lazy" />
         </div>
-        <!-- Видео (Замени путь на свой) -->
-        <div class="gallery-item glass reveal aspect-square" style="transition-delay: 0.2s" onclick="openLightbox('images/video1.mp4', 'video')">
+        <!-- Видео -->
+        <div class="gallery-item glass reveal aspect-square" style="transition-delay: 0.2s" onclick="openLightbox('video1.mp4', 'video')">
           <div class="w-full h-full flex items-center justify-center bg-[var(--emerald-mid)] relative">
             <div class="absolute inset-0 bg-black/40 flex items-center justify-center z-10">
               <svg width="48" height="48" viewBox="0 0 24 24" fill="var(--gold)"><path d="M8 5v14l11-7z"/></svg>
             </div>
-            <!-- Постер для видео (опционально) -->
-            <video src="images/video1.mp4" class="w-full h-full object-cover opacity-50" muted loop></video>
+            <video src="video1.mp4" class="w-full h-full object-cover opacity-50" muted loop></video>
           </div>
-        </div>
-        <!-- Дополнительные ячейки (можно скопировать и вставить свои) -->
-        <div class="gallery-item glass reveal aspect-square" style="transition-delay: 0.3s" onclick="openLightbox('images/photo3.jpg', 'image')">
-          <img src="images/photo3.jpg" alt="Работа мастера 3" loading="lazy" />
-        </div>
-        <div class="gallery-item glass reveal aspect-[4/5]" style="transition-delay: 0.4s" onclick="openLightbox('images/photo4.jpg', 'image')">
-          <img src="images/photo4.jpg" alt="Работа мастера 4" loading="lazy" />
         </div>
       </div>
     </div>
@@ -605,7 +597,7 @@
         lightboxVideo.play();
       }
       lightbox.classList.add('active');
-      document.body.style.overflow = 'hidden'; // Запрет скролла
+      document.body.style.overflow = 'hidden';
     }
 
     function closeLightbox(e) {
@@ -616,7 +608,7 @@
         lightboxImg.src = '';
         lightboxVideo.src = '';
       }, 300);
-      document.body.style.overflow = ''; // Возврат скролла
+      document.body.style.overflow = '';
     }
 
     document.addEventListener('keydown', (e) => {
