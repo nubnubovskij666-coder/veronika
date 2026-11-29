@@ -114,37 +114,10 @@
       z-index: 0;
       animation: blobFloat 20s ease-in-out infinite;
     }
-    .blob-1 {
-      width: 60vw; height: 60vw;
-      max-width: 600px; max-height: 600px;
-      background: var(--emerald-soft);
-      top: -15%; left: -10%;
-      animation-delay: 0s;
-    }
-    .blob-2 {
-      width: 50vw; height: 50vw;
-      max-width: 500px; max-height: 500px;
-      background: var(--gold);
-      top: 40%; right: -15%;
-      opacity: 0.15;
-      animation-delay: -7s;
-    }
-    .blob-3 {
-      width: 45vw; height: 45vw;
-      max-width: 450px; max-height: 450px;
-      background: var(--pudra);
-      bottom: -10%; left: 30%;
-      opacity: 0.08;
-      animation-delay: -14s;
-    }
-    .blob-4 {
-      width: 35vw; height: 35vw;
-      max-width: 350px; max-height: 350px;
-      background: var(--gold-dark);
-      top: 15%; left: 55%;
-      opacity: 0.1;
-      animation-delay: -3s;
-    }
+    .blob-1 { width: 60vw; height: 60vw; max-width: 600px; max-height: 600px; background: var(--emerald-soft); top: -15%; left: -10%; animation-delay: 0s; }
+    .blob-2 { width: 50vw; height: 50vw; max-width: 500px; max-height: 500px; background: var(--gold); top: 40%; right: -15%; opacity: 0.15; animation-delay: -7s; }
+    .blob-3 { width: 45vw; height: 45vw; max-width: 450px; max-height: 450px; background: var(--pudra); bottom: -10%; left: 30%; opacity: 0.08; animation-delay: -14s; }
+    .blob-4 { width: 35vw; height: 35vw; max-width: 350px; max-height: 350px; background: var(--gold-dark); top: 15%; left: 55%; opacity: 0.1; animation-delay: -3s; }
 
     @keyframes blobFloat {
       0%, 100% { transform: translate(0, 0) scale(1); }
@@ -184,10 +157,7 @@
       transform: translateY(40px);
       transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .reveal.in {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
 
     /* ——— Fade In Up (hero) ——— */
     .fade-up {
@@ -195,9 +165,7 @@
       transform: translateY(30px);
       animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    @keyframes fadeUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
     .d-1 { animation-delay: 0.1s; }
     .d-2 { animation-delay: 0.25s; }
     .d-3 { animation-delay: 0.4s; }
@@ -212,9 +180,7 @@
       transform: translateY(80px) rotateX(-40deg);
       animation: letterIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    @keyframes letterIn {
-      to { opacity: 1; transform: translateY(0) rotateX(0); }
-    }
+    @keyframes letterIn { to { opacity: 1; transform: translateY(0) rotateX(0); } }
 
     /* ——— Glass Card ——— */
     .glass {
@@ -225,14 +191,10 @@
     }
 
     /* ——— Glow ——— */
-    .glow-gold {
-      box-shadow: 0 0 40px rgba(201, 169, 110, 0.15), 0 0 80px rgba(201, 169, 110, 0.05);
-    }
+    .glow-gold { box-shadow: 0 0 40px rgba(201, 169, 110, 0.15), 0 0 80px rgba(201, 169, 110, 0.05); }
 
     /* ——— Magnetic Button ——— */
-    .magnetic-btn {
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s;
-    }
+    .magnetic-btn { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s; }
 
     /* ——— Configurator styles ——— */
     .service-chip {
@@ -248,105 +210,63 @@
       font-weight: 600;
       box-shadow: 0 0 30px rgba(201, 169, 110, 0.3);
     }
-    .service-chip:not(.selected):hover {
-      border-color: rgba(201, 169, 110, 0.4);
-      background: rgba(201, 169, 110, 0.06);
-    }
+    .service-chip:not(.selected):hover { border-color: rgba(201, 169, 110, 0.4); background: rgba(201, 169, 110, 0.06); }
 
     /* ——— Price counter ——— */
-    .price-digits {
-      font-variant-numeric: tabular-nums;
-      transition: color 0.3s;
-    }
+    .price-digits { font-variant-numeric: tabular-nums; transition: color 0.3s; }
 
     /* ——— Progress bar ——— */
     .scroll-progress {
-      position: fixed;
-      top: 0; left: 0;
-      height: 2px;
+      position: fixed; top: 0; left: 0; height: 2px;
       background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
-      z-index: 10000;
-      transition: width 0.1s linear;
+      z-index: 10000; transition: width 0.1s linear;
     }
 
     /* ——— Nav ——— */
-    .nav-link {
-      position: relative;
-      transition: color 0.3s;
-    }
+    .nav-link { position: relative; transition: color 0.3s; }
     .nav-link::after {
-      content: '';
-      position: absolute;
-      bottom: -4px; left: 0;
-      width: 0; height: 1px;
-      background: var(--gold);
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: var(--gold);
       transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .nav-link:hover::after { width: 100%; }
     .nav-link:hover { color: var(--gold-light); }
 
     /* ——— Scroll indicator ——— */
-    .scroll-line {
-      width: 1px;
-      height: 60px;
-      background: linear-gradient(to bottom, var(--gold), transparent);
-      animation: scrollPulse 2s ease-in-out infinite;
-    }
-    @keyframes scrollPulse {
-      0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
-      50% { opacity: 1; transform: scaleY(1); }
-    }
+    .scroll-line { width: 1px; height: 60px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+    @keyframes scrollPulse { 0%, 100% { opacity: 0.3; transform: scaleY(0.6); } 50% { opacity: 1; transform: scaleY(1); } }
 
     /* ——— Toast ——— */
     .toast {
-      position: fixed;
-      bottom: 32px;
-      left: 50%;
+      position: fixed; bottom: 32px; left: 50%;
       transform: translateX(-50%) translateY(120px);
       background: rgba(11, 43, 38, 0.95);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(201, 169, 110, 0.3);
-      color: var(--gold-light);
-      padding: 14px 28px;
-      border-radius: 16px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      letter-spacing: 0.05em;
-      z-index: 100000;
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-      pointer-events: none;
-      text-align: center;
-      max-width: 90vw;
+      color: var(--gold-light); padding: 14px 28px; border-radius: 16px;
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.05em;
+      z-index: 100000; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none; text-align: center; max-width: 90vw;
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
 
+    /* ——— Star Rating ——— */
+    .star-btn { transition: transform 0.2s, color 0.2s; cursor: pointer; color: rgba(232, 221, 211, 0.2); }
+    .star-btn:hover, .star-btn.active { color: var(--gold); transform: scale(1.15); }
+    
     /* ——— Easter Egg palette shift ——— */
     body.palette-shift {
-      --emerald-deep: #1A0B2B;
-      --emerald-mid: #2D1A4D;
-      --emerald-soft: #3D2B5E;
-      --gold: #D4A0FF;
-      --gold-light: #E8C8FF;
-      --gold-dark: #A870D4;
-      --pudra: #E8D3F5;
+      --emerald-deep: #1A0B2B; --emerald-mid: #2D1A4D; --emerald-soft: #3D2B5E;
+      --gold: #D4A0FF; --gold-light: #E8C8FF; --gold-dark: #A870D4; --pudra: #E8D3F5;
     }
 
     /* ——— Mobile & Touch Responsive Overrides ——— */
     @media (max-width: 768px) {
       body { cursor: auto; }
       .cursor-dot, .cursor-ring, .cursor-label { display: none !important; }
-      
-      .hero-title {
-        font-size: clamp(2rem, 12vw, 4rem) !important;
-        line-height: 1.1 !important;
-      }
-      
-      .blob-1, .blob-2, .blob-3, .blob-4 {
-        filter: blur(80px);
-      }
+      .hero-title { font-size: clamp(2rem, 12vw, 4rem) !important; line-height: 1.1 !important; }
+      .blob-1, .blob-2, .blob-3, .blob-4 { filter: blur(80px); }
     }
-
     @media (hover: none) {
       .cursor-dot, .cursor-ring, .cursor-label { display: none !important; }
       body { cursor: auto; }
@@ -380,7 +300,7 @@
       <div class="hidden md:flex items-center gap-8">
         <a href="#configurator" class="nav-link font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--pudra)]/60">Конфигуратор</a>
         <a href="#services" class="nav-link font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--pudra)]/60">Услуги</a>
-        <a href="#masters" class="nav-link font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--pudra)]/60">Мастера</a>
+        <a href="#masters" class="nav-link font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--pudra)]/60">Отзывы</a>
         <a href="#contacts" class="nav-link font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--pudra)]/60">Контакты</a>
       </div>
       <a href="tel:+79881537903" class="magnetic-btn hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[var(--gold)] to-[var(--gold-dark)] text-[var(--emerald-deep)] font-mono text-[11px] font-semibold tracking-[0.05em] hover:shadow-[0_0_30px_rgba(201,169,110,0.4)]">
@@ -396,7 +316,7 @@
     <div id="mobileMenu" class="hidden md:hidden bg-[var(--emerald-deep)]/95 backdrop-blur-xl border-t border-white/[0.06] px-4 py-6 flex flex-col gap-4 text-center">
       <a href="#configurator" class="nav-link font-mono text-xs uppercase tracking-[0.2em] text-[var(--pudra)]/60 py-2">Конфигуратор</a>
       <a href="#services" class="nav-link font-mono text-xs uppercase tracking-[0.2em] text-[var(--pudra)]/60 py-2">Услуги</a>
-      <a href="#masters" class="nav-link font-mono text-xs uppercase tracking-[0.2em] text-[var(--pudra)]/60 py-2">Мастера</a>
+      <a href="#masters" class="nav-link font-mono text-xs uppercase tracking-[0.2em] text-[var(--pudra)]/60 py-2">Отзывы</a>
       <a href="#contacts" class="nav-link font-mono text-xs uppercase tracking-[0.2em] text-[var(--pudra)]/60 py-2">Контакты</a>
       <a href="tel:+79881537903" class="mt-2 px-5 py-3 rounded-full bg-gradient-to-r from-[var(--gold)] to-[var(--gold-dark)] text-[var(--emerald-deep)] font-mono text-xs font-semibold tracking-[0.05em]">+7 988 153-79-03</a>
     </div>
@@ -609,10 +529,10 @@
   <!-- ==================== MASTERS / SOCIAL PROOF ==================== -->
   <section id="masters" class="relative z-10 py-24 md:py-32 px-4 md:px-10">
     <div class="max-w-6xl mx-auto">
-      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
 
         <!-- Left: Numbers -->
-        <div class="reveal">
+        <div class="reveal lg:sticky lg:top-32">
           <span class="font-mono text-[10px] uppercase tracking-[0.3em] text-[var(--gold)]/60 block mb-4">Нам доверяют</span>
           <h2 class="font-heading text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.03em] leading-[0.95] mb-10">
             Цифры,<br />которые<br /><span class="bg-gradient-to-r from-[var(--gold)] to-[var(--gold-light)] bg-clip-text text-transparent">говорят</span>
@@ -625,7 +545,7 @@
             </div>
             <div class="flex items-end gap-4">
               <span class="font-heading text-5xl md:text-6xl font-extrabold text-[var(--gold)] counter" data-target="4.7">0</span>
-              <span class="font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--pudra)]/40 pb-2">рейтинг · 35 отзывов</span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--pudra)]/40 pb-2">рейтинг · <span id="reviewCount">0</span> отзывов</span>
             </div>
             <div class="flex items-end gap-4">
               <span class="font-heading text-5xl md:text-6xl font-extrabold text-[var(--gold)] counter" data-target="30">0</span>
@@ -634,31 +554,51 @@
           </div>
         </div>
 
-        <!-- Right: Reviews -->
-        <div class="space-y-4 md:space-y-5">
-          <div class="reveal glass rounded-2xl p-5 md:p-7" style="transition-delay: 0.1s">
-            <div class="flex items-center gap-1 mb-3">
-              <span class="text-[var(--gold)]">★★★★★</span>
-            </div>
-            <p class="text-[var(--pudra)]/60 text-sm font-light leading-relaxed mb-4">«Смотрела салон по отзывам, ближайшему расположению и не ошиблась с выбором! Мастер Надежда не только профессионально, деликатно и быстро сделала маникюр и педикюр, но и дала рекомендации по уходу!»</p>
-            <span class="font-mono text-[10px] text-[var(--pudra)]/30 tracking-[0.1em]">— Лариса Ф.</span>
+        <!-- Right: Reviews & Form -->
+        <div class="reveal" style="transition-delay: 0.1s;">
+          
+          <!-- Button to open form -->
+          <button id="openReviewBtn" class="w-full mb-6 py-4 rounded-xl border border-[var(--gold)]/30 text-[var(--gold-light)] font-mono text-[11px] font-bold tracking-[0.1em] uppercase hover:bg-[var(--gold)]/10 transition-colors">
+            Оставить отзыв
+          </button>
+
+          <!-- Review Form (Hidden by default) -->
+          <div id="reviewFormContainer" class="hidden mb-8 glass rounded-2xl p-5 md:p-7 border border-[var(--gold)]/20">
+            <h3 class="font-heading text-lg font-semibold mb-5 text-[var(--gold-light)]">Ваш отзыв</h3>
+            <form id="reviewForm" class="space-y-4">
+              <!-- Rating -->
+              <div>
+                <label class="block font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/50 mb-2">Оценка</label>
+                <div class="flex gap-2" id="starRating">
+                  <span class="star-btn" data-value="1"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+                  <span class="star-btn" data-value="2"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+                  <span class="star-btn" data-value="3"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+                  <span class="star-btn" data-value="4"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+                  <span class="star-btn" data-value="5"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+                </div>
+              </div>
+              <!-- Name -->
+              <div>
+                <label class="block font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/50 mb-2">Имя</label>
+                <input type="text" id="reviewName" required placeholder="Как к вам обращаться?" class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-sm text-[var(--cream)] placeholder-[var(--pudra)]/20 focus:outline-none focus:border-[var(--gold)]/50 transition-colors">
+              </div>
+              <!-- Text -->
+              <div>
+                <label class="block font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/50 mb-2">Текст отзыва</label>
+                <textarea id="reviewText" required rows="4" placeholder="Поделитесь впечатлениями..." class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-sm text-[var(--cream)] placeholder-[var(--pudra)]/20 focus:outline-none focus:border-[var(--gold)]/50 transition-colors resize-none"></textarea>
+              </div>
+              <!-- Submit -->
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[var(--gold)] to-[var(--gold-dark)] text-[var(--emerald-deep)] font-mono text-[11px] font-bold tracking-[0.1em] uppercase hover:shadow-[0_0_30px_rgba(201,169,110,0.4)] transition-shadow mt-2">
+                Отправить
+              </button>
+            </form>
           </div>
 
-          <div class="reveal glass rounded-2xl p-5 md:p-7" style="transition-delay: 0.18s">
-            <div class="flex items-center gap-1 mb-3">
-              <span class="text-[var(--gold)]">★★★★★</span>
-            </div>
-            <p class="text-[var(--pudra)]/60 text-sm font-light leading-relaxed mb-4">«Мастер Алина потрясающий парикмахер! Идеально выполнила мой запрос уже в который раз, хотя у меня сложный волос. На окрашивание и стрижки рекомендую именно к ней.»</p>
-            <span class="font-mono text-[10px] text-[var(--pudra)]/30 tracking-[0.1em]">— Екатерина</span>
+          <!-- Reviews List Container -->
+          <div id="reviewsList" class="space-y-4 md:space-y-5">
+            <!-- Reviews will be injected here by JS -->
           </div>
 
-          <div class="reveal glass rounded-2xl p-5 md:p-7" style="transition-delay: 0.26s">
-            <div class="flex items-center gap-1 mb-3">
-              <span class="text-[var(--gold)]">★★★★★</span>
-            </div>
-            <p class="text-[var(--pudra)]/60 text-sm font-light leading-relaxed mb-4">«Сегодня побывала в этом прекрасном салоне. Мне очень всё понравилось, особенно хочу поблагодарить Веронику за такую шикарную работу с моими волосами.»</p>
-            <span class="font-mono text-[10px] text-[var(--pudra)]/30 tracking-[0.1em]">— Анна</span>
-          </div>
         </div>
 
       </div>
@@ -699,7 +639,7 @@
       <div class="flex flex-wrap items-center justify-center gap-5 md:gap-8">
         <a href="#configurator" class="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/30 hover:text-[var(--gold)] transition-colors">Конфигуратор</a>
         <a href="#services" class="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/30 hover:text-[var(--gold)] transition-colors">Услуги</a>
-        <a href="#masters" class="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/30 hover:text-[var(--gold)] transition-colors">Мастера</a>
+        <a href="#masters" class="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/30 hover:text-[var(--gold)] transition-colors">Отзывы</a>
         <a href="#contacts" class="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--pudra)]/30 hover:text-[var(--gold)] transition-colors">Контакты</a>
       </div>
       <span class="font-mono text-[9px] text-[var(--pudra)]/15 tracking-[0.1em]">© 2026 · Салон красоты «Вероника»</span>
@@ -716,14 +656,12 @@
     mobileMenuBtn.addEventListener('click', () => {
       mobileMenu.classList.toggle('hidden');
     });
-    // Close menu on link click
     mobileMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
     });
 
-    // ===== CUSTOM CURSOR (Only on devices with fine pointer) =====
+    // ===== CUSTOM CURSOR (Desktop Only) =====
     const isDesktop = window.matchMedia('(pointer: fine)').matches;
-    
     if (isDesktop) {
       const cursorDot = document.getElementById('cursorDot');
       const cursorRing = document.getElementById('cursorRing');
@@ -732,8 +670,7 @@
       let ringX = 0, ringY = 0;
 
       window.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
+        mouseX = e.clientX; mouseY = e.clientY;
         cursorDot.style.left = mouseX + 'px';
         cursorDot.style.top = mouseY + 'px';
         cursorLabel.style.left = mouseX + 'px';
@@ -749,7 +686,6 @@
       }
       animateRing();
 
-      // Hover effects on interactive elements
       const hoverTargets = document.querySelectorAll('a, button, .service-chip, .magnetic-btn');
       hoverTargets.forEach(el => {
         el.addEventListener('mouseenter', () => {
@@ -781,9 +717,7 @@
     const revealEls = document.querySelectorAll('.reveal');
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-        }
+        if (entry.isIntersecting) entry.target.classList.add('in');
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     revealEls.forEach(el => revealObserver.observe(el));
@@ -844,7 +778,6 @@
           chip.classList.add('selected');
           selectedServices.push({ label, price });
         }
-
         renderSummary();
       });
     });
@@ -893,9 +826,7 @@
       toast.textContent = msg;
       toast.classList.add('show');
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 3000);
+      toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
     }
 
     // ===== EASTER EGG: 5 clicks on logo changes palette =====
@@ -930,6 +861,128 @@
         }
       });
     });
+
+    // ===== REVIEWS SYSTEM =====
+    const reviewsList = document.getElementById('reviewsList');
+    const openReviewBtn = document.getElementById('openReviewBtn');
+    const reviewFormContainer = document.getElementById('reviewFormContainer');
+    const reviewForm = document.getElementById('reviewForm');
+    const starBtns = document.querySelectorAll('.star-btn');
+    let currentRating = 0;
+
+    // Load reviews from localStorage or empty array
+    let reviews = JSON.parse(localStorage.getItem('veronika_reviews')) || [];
+
+    // Toggle form visibility
+    openReviewBtn.addEventListener('click', () => {
+      reviewFormContainer.classList.toggle('hidden');
+      if (!reviewFormContainer.classList.contains('hidden')) {
+        reviewFormContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+
+    // Star rating interaction
+    starBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentRating = parseInt(btn.dataset.value);
+        updateStars(currentRating);
+      });
+      // Hover effect
+      btn.addEventListener('mouseenter', () => {
+        updateStars(parseInt(btn.dataset.value));
+      });
+    });
+
+    document.getElementById('starRating').addEventListener('mouseleave', () => {
+      updateStars(currentRating);
+    });
+
+    function updateStars(rating) {
+      starBtns.forEach(btn => {
+        if (parseInt(btn.dataset.value) <= rating) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    // Submit review
+    reviewForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('reviewName').value.trim();
+      const text = document.getElementById('reviewText').value.trim();
+
+      if (currentRating === 0) {
+        showToast('Поставьте оценку');
+        return;
+      }
+      if (!name || !text) {
+        showToast('Заполните все поля');
+        return;
+      }
+
+      const newReview = {
+        id: Date.now(),
+        name: name,
+        text: text,
+        rating: currentRating,
+        date: new Date().toLocaleDateString('ru-RU')
+      };
+
+      reviews.unshift(newReview); // Add to beginning
+      localStorage.setItem('veronika_reviews', JSON.stringify(reviews));
+
+      // Reset form
+      reviewForm.reset();
+      currentRating = 0;
+      updateStars(0);
+      reviewFormContainer.classList.add('hidden');
+      
+      renderReviews();
+      showToast('Спасибо за отзыв! ✨');
+    });
+
+    // Render reviews to DOM
+    function renderReviews() {
+      reviewsList.innerHTML = '';
+      
+      // Update review count
+      document.getElementById('reviewCount').textContent = reviews.length;
+
+      if (reviews.length === 0) {
+        reviewsList.innerHTML = '<p class="text-[var(--pudra)]/30 text-sm font-light italic text-center py-8">Пока нет отзывов. Будьте первым!</p>';
+        return;
+      }
+
+      reviews.forEach((review, index) => {
+        const starsHtml = Array.from({ length: 5 }, (_, i) => 
+          `<span class="${i < review.rating ? 'text-[var(--gold)]' : 'text-[var(--pudra)]/20'}">★</span>`
+        ).join('');
+
+        const reviewEl = document.createElement('div');
+        reviewEl.className = 'glass rounded-2xl p-5 md:p-7';
+        reviewEl.style.animation = `fadeUp 0.5s ease-out forwards`;
+        reviewEl.style.animationDelay = `${index * 0.05}s`;
+        reviewEl.style.opacity = '0';
+        reviewEl.style.transform = 'translateY(20px)';
+
+        reviewEl.innerHTML = `
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-1">${starsHtml}</div>
+            <span class="font-mono text-[9px] text-[var(--pudra)]/20">${review.date}</span>
+          </div>
+          <p class="text-[var(--pudra)]/60 text-sm font-light leading-relaxed mb-4">«${review.text}»</p>
+          <span class="font-mono text-[10px] text-[var(--pudra)]/30 tracking-[0.1em]">— ${review.name}</span>
+        `;
+        
+        reviewsList.appendChild(reviewEl);
+      });
+    }
+
+    // Initial render
+    renderReviews();
 
   </script>
 </body>
